@@ -30,6 +30,7 @@ Every file in this directory is listed here. A rules file that is not listed is 
 | `sub-agent-runtime.md` | "Sub-agent" = re-read-from-disk discipline, not a scheduler | `tdd`, `review` |
 | `writing-skills.md` | Authoring discipline: two loads, descriptions, information hierarchy, wording, pruning | contributors and any skill edit |
 | `engineering-principles.md` | Single definition source for SOLID/DRY/KISS/YAGNI/LoD/composition/explicit/fail-fast/immutability, plus the gates that keep principle findings from becoming nitpicks | `review`, `improve-architecture`, `tdd`, `implement` |
+| `clarity.md` | Controlled technical language (ASD-STE100) & readability boundaries (Waza): sentence length, active voice, anti-nominalization, anti-drift, anti-jargon | every skill; replies and artifacts |
 
 ## The rule that governs this directory
 

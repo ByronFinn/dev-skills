@@ -43,6 +43,7 @@ Every SKILL.md opens with its **Outcome Contract** before any procedure (anti-pa
 
 ## Wording
 
+- **Controlled technical language & ASD-STE100**: apply [clarity.md](clarity.md) across all instructions, prompt steps, and output formats. Use active voice and direct imperative verbs. Keep procedural sentences to <= 20 words and descriptive sentences to <= 25 words. Eliminate nominalization (prefer "verify" over "perform verification of") and limit noun clusters to <= 3 words.
 - **Leading words**: prefer a compact pretrained word (_seam_, _vertical slice_, _tracer bullet_) over a spelled-out phrase; it anchors a region of behaviour in one token. A made-up word recruits no priors — define it or find the existing one.
 - **Positive phrasing**: state the target behaviour; a prohibition drags the forbidden behaviour into context ("don't think of an elephant"). Prohibitions earn their place only as hard guardrails that cannot be phrased positively.
 - **No-ops**: an instruction the model already obeys by default pays load to say nothing. Test: does it change behaviour versus the default? When a sentence fails, delete the whole sentence.

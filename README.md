@@ -379,6 +379,7 @@ dev-skills/
 │   ├── rules/                     # Shared bundle — carries a SKILL.md so the installer ships it as a unit
 │   │   ├── SKILL.md               # Bundle manifest (user-invoked only; not a task skill)
 │   │   ├── anti-patterns.md       # Cross-skill behavioral constraints
+│   │   ├── clarity.md             # Controlled technical language (ASD-STE100) & readability (Waza)
 │   │   ├── entry-protocol.md      # Shared bootstrap sequence
 │   │   ├── sub-agent-runtime.md   # Sub-agent = re-read-from-disk discipline
 │   │   ├── writing-skills.md      # Authoring discipline for skill files

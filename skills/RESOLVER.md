@@ -170,7 +170,7 @@ Format files and update targets per skill. (Role and routing: see "Route by Work
 
 | Skill | Format Files | Updates |
 |-------|-------------|---------|
-| `rules` **(bundle, not routable)** | — | Carries `anti-patterns.md`, `entry-protocol.md`, `sub-agent-runtime.md`, `writing-skills.md`, `engineering-principles.md` into installed copies. `disable-model-invocation` — never route task work here; the other skills link into it (`../rules/<file>.md`) |
+| `rules` **(bundle, not routable)** | — | Carries `anti-patterns.md`, `clarity.md`, `entry-protocol.md`, `sub-agent-runtime.md`, `writing-skills.md`, `engineering-principles.md` into installed copies. `disable-model-invocation` — never route task work here; the other skills link into it (`../rules/<file>.md`) |
 | `setup-project` | — | `docs/agents/*.md` + AGENTS.md/CLAUDE.md sections (`## Agent skills`, `## Engineering principles`) |
 | `think` | PRD-FORMAT.md | PRD + parent issue (required, Step 10) |
 | `research` | RESEARCH-FORMAT.md<br>INDEX-FORMAT.md | `docs/research/<stack>-<topic>-<major>.md` + INDEX.md row (lazy-created) |
@@ -227,6 +227,8 @@ Cross-skill behavioral constraints live in `rules/anti-patterns.md`. Skills shou
 The shared bootstrap sequence lives in `rules/entry-protocol.md`. All skills reference this protocol instead of duplicating context-read instructions. It ensures skills work standalone (graceful degradation) and composable (reads prior skill outputs via Traceability chain).
 
 The shared engineering-principle catalog lives in `rules/engineering-principles.md` — the single definition of SOLID (SRP/OCP/LSP/ISP/DIP), DRY, KISS, YAGNI, LoD, composition over inheritance, explicit over implicit, fail fast, and immutability/purity, plus the gates that keep principle findings from becoming nitpicks (named consequence required; severity defaults to `minor`, and a principle tag never creates a blocker; scope stops at the diff) and the consumer/ownership map. Consuming skills: `review` (Code Review owns the diff-local principles, Impact Review owns DIP/OCP and cross-module coupling), `improve-architecture` (§3.2 owns the scan thresholds), `tdd` (Refactor phase, `refactor-safe` entries only), `implement` (direct implementation). Skills link to it and never restate definitions (#38).
+
+The shared controlled technical language and readability rules live in `rules/clarity.md`. Derived from ASD-STE100 and Waza `clarity.md`, it sets communication boundaries against referent drift, detached conditions, and lost certainty, while enforcing scannable everyday replies, active voice, short imperative action sentences (<= 20 words), and anti-jargon principles. Consuming skills apply it across all generated replies, acceptance criteria, ADR rationale, and review reports.
 
 Key anti-patterns for sub-agent skills:
 - **#30 Procedural front-loading** (anti-pattern #30) — every SKILL.md opens with its outcome contract before any procedure; workflow detail stays in REFERENCE.md

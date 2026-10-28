@@ -367,6 +367,7 @@ dev-skills/
 │   ├── rules/                     # 共享规则包——带 SKILL.md，安装器才会把它作为一个单元一起安装
 │   │   ├── SKILL.md               # 包清单（仅显式调用，非任务技能）
 │   │   ├── anti-patterns.md       # 跨技能行为约束
+│   │   ├── clarity.md             # 控制技术语言 (ASD-STE100) 与易读性 (Waza)
 │   │   ├── entry-protocol.md      # 共享启动序列
 │   │   ├── sub-agent-runtime.md   # 子代理 = 从磁盘重读的纪律，而非调度器
 │   │   ├── writing-skills.md      # 技能文件编写规范
