@@ -2,19 +2,21 @@
 
 ## Contents
 
-- [Step 1: Read Domain Context and Campaign State](#step-1-read-domain-context-and-campaign-state)
-- [Step 2: Analyze Current Development Direction](#step-2-analyze-current-development-direction)
-- [Step 3: Scan Codebase](#step-3-scan-codebase) — 3.1 strategy · 3.2 debt signals · 3.3 ADR compliance · 3.4 deepening · 3.5 governance property signals
-- [Step 4: Analyze Findings](#step-4-analyze-findings)
-- [Step 5: Plan the Round](#step-5-plan-the-round)
-- [Step 6: Execute the Batch](#step-6-execute-the-batch)
+- [Step 0: Entry — Domain Context and Campaign State](#step-0-entry--domain-context-and-campaign-state)
+- [Step 1: Map the Architecture](#step-1-map-the-architecture)
+- [Step 2: Scan Codebase](#step-2-scan-codebase) — 2.1 strategy · 2.2 debt signals · 2.3 ADR compliance · 2.4 deepening · 2.5 governance property signals · 2.6 findings
+- [Step 3: Plan the Round](#step-3-plan-the-round)
+- [Step 4: Execute the Batch](#step-4-execute-the-batch)
+- [Step 5: Independent Re-review and Verify](#step-5-independent-re-review-and-verify)
+- [Step 6: Enforce](#step-6-enforce)
+- [Step 7: Record and Commit](#step-7-record-and-commit)
 - [Acceptance Criteria](#acceptance-criteria)
 - [State Files](#state-files)
 - [Design Debt Signals — Extended Examples](#design-debt-signals--extended-examples)
 - [Deep Module Examples](#deep-module-examples)
 - [Trigger Timing](#trigger-timing)
 
-## Step 1: Read Domain Context and Campaign State
+## Step 0: Entry — Domain Context and Campaign State
 
 Apply the [Skill Entry Protocol](../rules/entry-protocol.md) to locate and read domain context:
 - `CONTEXT.md` — domain terms and concepts
@@ -28,9 +30,18 @@ Then read the campaign state files when present:
 
 Missing state files mean this is a first run — create both at Step 6 (State Files below).
 
-## Step 2: Analyze Current Development Direction
+## Step 1: Map the Architecture
 
-Extract from PRDs:
+First run: build the campaign's working map. Later runs: refresh what changed since the last round.
+
+- **Architecture map** — modules, their responsibilities, their public interfaces. Apply the deep-module lens (§2.4): which interfaces hide complexity, which merely forward.
+- **Dependency graph** — who imports whom; mark the allowed direction and any cycles.
+- **Inventories** — duplication candidates, parallel implementations of one semantic, tech options currently in use per problem area, convention deviations against `CONTEXT.md` and the ADRs.
+- **Where change happens** — `git log --stat` over recent history: the high-frequency modules, and any commit that touched many files for one semantic change (a locality-of-change signal, §2.5).
+
+The map lives in the round record, never as a standing document — the disk is the source of truth for what exists.
+
+**Analyze the current development direction.** Extract from PRDs:
 - Planned new features
 - Expected technical changes
 - Identified architecture requirements
@@ -40,9 +51,9 @@ Extract from PRDs:
 - Does existing architecture support new features?
 - Are there conflicts or constraints?
 
-## Step 3: Scan Codebase
+## Step 2: Scan Codebase
 
-### 3.1 Scanning Strategy
+### 2.1 Scanning Strategy
 
 Scan in this order — not random full-repo reads:
 
@@ -57,7 +68,7 @@ Scan in this order — not random full-repo reads:
 - Test fixtures, mock data
 - Files not tracked by version control
 
-### 3.2 Design Debt Signals
+### 2.2 Design Debt Signals
 
 For each signal, a concrete heuristic is provided to make detection objective. This table is the **only home of the thresholds** — principle definitions, counter-indications, and severity rules live in [../rules/engineering-principles.md](../rules/engineering-principles.md). The `Principle` column tags each signal with the principle it detects; `—` marks a signal that is a scanner heuristic without a catalog entry.
 
@@ -86,7 +97,7 @@ The two `— (deep module)` rows use Ousterhout's deep/shallow module criterion 
 
 When a signal fires, the improvement direction follows from its category: duplication → extract shared utility; long functions/classes → split into focused units; tight coupling → depend on abstractions / inject dependencies; mutable shared state → pass state explicitly, return copies; leaked/missing abstractions → hide behind an interface or add a shared adapter; shallow modules → deepen (hide complexity behind a smaller interface); dead code → delete; speculative generality → delete until a real caller exists; message chains → tell, don't ask; deep inheritance → compose and delegate; stub implementations → split the interface or fix the contract; magic values and hidden side effects → named constant, explicit parameter, side effect moved to the caller; swallowed errors → validate at the boundary and fail fast; repeated type dispatch → extension point, but only once a second real implementation exists (otherwise it is speculative generality).
 
-### 3.3 ADR Compliance Check
+### 2.3 ADR Compliance Check
 
 For each ADR in `docs/adr/`, verify the codebase still follows the decision:
 
@@ -100,7 +111,7 @@ For each ADR in `docs/adr/`, verify the codebase still follows the decision:
 
 5. Record findings with ADR reference, affected code, and classification.
 
-### 3.4 Deepening Opportunities
+### 2.4 Deepening Opportunities
 
 Look for:
 
@@ -108,7 +119,7 @@ Look for:
 - **Similar functionality scattered across modules** — two or more modules solving variants of the same problem. Candidate for unified abstraction.
 - **Repeated patterns that can be extracted** — initialization, validation, error handling, logging patterns that appear in many places. Candidate for shared utility or middleware.
 
-### 3.5 Governance Property Signals
+### 2.5 Governance Property Signals
 
 Beyond per-function debt, scan for the systemic properties a well-governed codebase holds. These fire at the architecture level; each finding lands in the task pool as a batch candidate.
 
@@ -123,7 +134,7 @@ Beyond per-function debt, scan for the systemic properties a well-governed codeb
 | **Enforceable Architecture** | Established norms with no machine check | A written convention whose violation no gate, lint, test, or script would catch | Map each norm to its check; where none exists, add one at Step 6 of the batch that establishes the norm |
 | **Docs record goals, not facts** | Documents restating disk-derivable facts | File trees, counts, per-file enumerations, dated disk snapshots inside prose docs | Replace with the goal-level statement + a pointer to the disk; stale snapshots are already evidence the cache rotted |
 
-## Step 4: Analyze Findings
+### 2.6 Analyze Findings
 
 Categorize findings into:
 
@@ -137,12 +148,12 @@ Categorize findings into:
 
 Each finding must include:
 - [ ] **Location**: specific file and module (not "the auth module" — use file paths)
-- [ ] **Signal detected**: which debt signal, property signal, or ADR violation was found (name the `Principle` tag from §3.2 / the property from §3.5 when one applies)
+- [ ] **Signal detected**: which debt signal, property signal, or ADR violation was found (name the `Principle` tag from §2.2 / the property from §2.5 when one applies)
 - [ ] **Impact**: why this matters — performance, maintainability, onboarding cost, or blocked PRD. A principle-tagged finding must name the concrete consequence, not just the violated principle (anti-patterns.md #25)
 - [ ] **Evidence**: paste the relevant code snippet or metric (e.g., line count, import count)
 - [ ] **PRD link** (if applicable): which planned feature is affected
 
-## Step 5: Plan the Round
+## Step 3: Plan the Round
 
 Turn the findings into exactly one executable batch per round (a round may run several batches when they are independent — still one commit each).
 
@@ -158,21 +169,27 @@ Turn the findings into exactly one executable batch per round (a round may run s
 
 6. **Baseline.** Run the project's gates before editing and record the results. A batch starts from green; if the baseline is red, fixing that is the batch.
 
-## Step 6: Execute the Batch
+## Step 4: Execute the Batch
 
 1. **Migrate every caller.** Grep and read for all consumers of the replaced implementation — code, templates, scripts, docs, eval datasets, CI configs. A caller left behind is an incomplete batch, not a follow-up task. When a caller *should* keep working unchanged through a compatibility layer, name the contract that requires it and record the layer's removal condition.
 
 2. **Delete the superseded implementation.** In the same batch. After the batch, exactly one implementation of the semantic exists.
 
-3. **Independent re-review.** Re-read the full diff with fresh context — dispatch a sub-agent when the runtime provides one, otherwise re-read from disk after finishing the batch. Check migration completeness and semantic coherence (does the new canonical implementation actually carry the old one's obligations?), not style. Findings feed back into the batch or park as new pool items.
+## Step 5: Independent Re-review and Verify
 
-4. **Verify.** Run every gate the project defines — test suites, typechecker, linters, `check-docs.py`-style script gates — and paste the output as evidence (anti-pattern #6). A batch lands only on green.
+1. **Independent re-review.** Re-read the full diff with fresh context — dispatch a sub-agent when the runtime provides one, otherwise re-read from disk after finishing the batch. Check migration completeness and semantic coherence (does the new canonical implementation actually carry the old one's obligations?), not style. Findings feed back into the batch or park as new pool items.
 
-5. **Enforce.** For each norm the batch established, add or extend a machine check: lint rule, AST check, contract test, CI step, or a script assertion. This is what keeps the entropy from returning. If a norm genuinely cannot be mechanized, record why in the task pool entry.
+2. **Verify.** Run every gate the project defines — test suites, typechecker, linters, `check-docs.py`-style script gates — and paste the output as evidence (anti-pattern #6). A batch lands only on green.
 
-6. **Record.** `PROGRESS.md` round entry (goal → evidence → result); task-pool statuses; an ADR when the decision was hard to reverse, surprising, or a real trade-off (per the ADR creation conditions in grill/ADR-FORMAT.md §创建条件). Run the ADR numbering collision check from the Entry Protocol before assigning NNNN.
+## Step 6: Enforce
 
-7. **Commit.** One commit per batch — message names the semantic and the outcome ("remove X, migrate callers to Y"). Cross-skill handoffs (e.g., a finding that should become a `/story`) stop for the user; the campaign loop itself continues without per-batch confirmation when running under a standing directive.
+For each norm the batch established, add or extend a machine check: lint rule, AST check, contract test, CI step, or a script assertion. This is what keeps the entropy from returning. If a norm genuinely cannot be mechanized, record why in the task pool entry.
+
+## Step 7: Record and Commit
+
+1. **Record.** `PROGRESS.md` round entry (goal → evidence → result); task-pool statuses; an ADR when the decision was hard to reverse, surprising, or a real trade-off (per the ADR creation conditions in grill/ADR-FORMAT.md §创建条件). Run the ADR numbering collision check from the Entry Protocol before assigning NNNN.
+
+2. **Commit.** One commit per batch — message names the semantic and the outcome ("remove X, migrate callers to Y"). Cross-skill handoffs (e.g., a finding that should become a `/story`) stop for the user; the campaign loop itself continues without per-batch confirmation when running under a standing directive.
 
 ## Acceptance Criteria
 
@@ -199,7 +216,7 @@ Both files record **goals, decisions, and evidence** — not mirror images of th
 
 ## Design Debt Signals — Extended Examples
 
-Worked examples for each §3.2 row. **Thresholds live only in the §3.2 table** — this section adds examples and improvements, never restates the numbers (cite the §3.2 row instead: "per §3.2 Code Duplication").
+Worked examples for each §2.2 row. **Thresholds live only in the §2.2 table** — this section adds examples and improvements, never restates the numbers (cite the §2.2 row instead: "per §2.2 Code Duplication").
 
 ### Code Duplication
 
@@ -220,7 +237,7 @@ function validateEmail(email) {
 
 ### Long Functions/Classes
 
-**Example (per §3.2 Long Functions/Classes):**
+**Example (per §2.2 Long Functions/Classes):**
 ```javascript
 function processOrder(order) {
   // 50 lines of validation
@@ -235,7 +252,7 @@ function processOrder(order) {
 
 ### Tight Coupling
 
-**Example (per §3.2 Tight Coupling):**
+**Example (per §2.2 Tight Coupling):**
 ```javascript
 // OrderService directly depends on implementation details of PaymentProcessor, Inventory, EmailService
 class OrderService {
@@ -251,7 +268,7 @@ class OrderService {
 
 ### Mutable Shared State
 
-**Example (per §3.2 Mutable shared state):**
+**Example (per §2.2 Mutable shared state):**
 ```javascript
 // Module-level mutable state
 let currentUser = null;
@@ -269,7 +286,7 @@ function getUser() {
 
 ### Leaked Abstractions
 
-**Example (per §3.2 Leaked Abstractions):**
+**Example (per §2.2 Leaked Abstractions):**
 ```javascript
 // Leaks file system implementation
 function loadData() {
@@ -282,7 +299,7 @@ function loadData() {
 
 ### Missing Abstractions
 
-**Example (per §3.2 Missing Abstractions):**
+**Example (per §2.2 Missing Abstractions):**
 ```javascript
 // Direct HTTP calls scattered everywhere
 fetch('/api/users').then(/* ... */);

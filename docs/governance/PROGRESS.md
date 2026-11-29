@@ -39,3 +39,35 @@
 **验证**：check-docs.py 全 PASS（§3.2 锚点保留使 check_scan_tags 与 engineering-principles 引用零失效）；eval it.53 hard 0 失败（soft 与基线一致）；触发面改写后触发评测随 it.53 执行。
 
 **待确认**：tcmsp-168 部署验证仍不可达（环境无该主机记录），以双门禁替代——见 Round 0 环境假设。
+
+## Round 5 — 术语表收敛（2026-11-29）
+
+CONTEXT.md 的 Research Record / Stack / Authoritative Source 条目自带镜像 research 技能 Gotchas 的反模式清单——改为术语定义 + 指向 research/SKILL.md 与 RESEARCH-FORMAT.md 单源。门禁 it.56 全绿。
+
+## Round 6 — 独立复审修复 + 收敛审计（2026-11-29）
+
+**独立复审**（全分支 363bad7..018dc52，fresh-context）：REQUEST CHANGES——1 BLOCKER（SKILL.md Outcome Contract 引用旧编号 "Step 4" 停止点，与本文件新编号矛盾）+ 2 SHOULD-FIX（SKILL 0-7 与 REFERENCE 1-6 步骤分类学漂移；implement gotcha 指针歧义）+ 5 NIT。
+
+**修复（闭环）**：
+- REFERENCE 步骤编号重排为与 SKILL 战役循环一一对应（Step 0 Entry → Step 7 Record & Commit；新增 Step 1 Map the Architecture 程序；Findings 并入 §2.6；扫描锚点 §3.x → §2.x）。全部外部引用同步：engineering-principles（§2.2 ×2）、check-docs.py check_scan_tags 正则、writing-skills 消费指针（§2.5）、SKILL 内部指针与 Gotchas。
+- implement SKILL gotcha 指针从 "Step 3.4/3.5/3.6" 改为 REFERENCE §3e/§3f/§3g（消除歧义）。
+- NIT：RESOLVER 清单行与阶段行补战役产出；story REFERENCE 指针改为真实标题 §Vertical Slice Rules；TASKS 优先级图例补 P3。
+
+**验证**：it.57 全绿（hard 0 失败，soft 与基线一致）。
+
+## 收敛审计（对照治理目标验收标准）
+
+| 验收标准 | 证据 | 状态 |
+|---|---|---|
+| 每种核心概念拥有明确的权威实现 | 11 个技能各占唯一职责槽位；共享定义单源于 rules/；tdd 平行实现已删除（ADR-0005） | ✅ |
+| 每个核心模块拥有清晰的职责和公开接口 | 每个技能 Outcome Contract 契约（eval S 级强制）；RESOLVER Skill Inventory 对齐 | ✅ |
+| 同一语义不存在未经说明的多套实现 | 重复指令块收敛至单源（Round 4）；CONTEXT.md 术语表只定义不镜像（Round 5） | ✅ |
+| 核心模块间不存在未经批准的循环依赖 | 技能 → rules 单向链接；check_shipped_links 门禁强制 | ✅ |
+| 业务逻辑与 UI/存储/框架/外部服务解耦 | 不适用于纯 Markdown 仓库（无运行时）；等价项为「技能与宿主平台细节解耦」，由 anti-pattern #19（公共表面泄漏）+ writing-skills 分发约束承担 | ✅（等价） |
+| 新增功能可以在明确的模块边界内完成 | AGENTS.md File Conventions + Contributing 清单；新技能接入有固定路径 | ✅ |
+| 关键架构规范具备自动化防回归检查 | check-docs.py 12 类检查（含新增 no-README-trees、refactor-phase 指针）+ eval_skills 四级评测，每批次强制运行 | ✅ |
+| 现有功能、数据兼容性和对外契约得到保留 | 11 个技能契约不变（tdd 的测试优先以更轻形态并入 implement）；每批基线绿→绿；独立复审确认 | ✅ |
+
+**结论**：高价值治理任务全部收敛；剩余待办均为低价值（D10）或待外部决策（D11、tcmsp-168），见 TASKS.md。
+
+**环境假设回顾**：tcmsp-168 与 gh auth 为本会话环境限制；若在其他环境可达，对最终 HEAD 补跑同步验证即可——本仓为纯 Markdown，无部署产物，两道门禁即完整验证面。

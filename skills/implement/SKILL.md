@@ -53,11 +53,11 @@ See [REFERENCE.md](REFERENCE.md) for detailed step instructions, the testability
 | What happened | Rule |
 |---|---|
 | Test-first attempted on an item with unclear requirements | REFERENCE §3a: assess testability first — the failing test needs clear, testable acceptance criteria |
-| Tests failed after direct implementation | Step 3.5: run tests per item immediately — don't batch all changes before testing |
-| Typechecker not configured for the project | Step 3.4: detect typechecker from project config (tsconfig, pyproject.toml, etc.); if none, skip and note the gap |
+| Tests failed after direct implementation | REFERENCE §3f: run tests per item immediately — don't batch all changes before testing |
+| Typechecker not configured for the project | REFERENCE §3e: detect typechecker from project config (tsconfig, pyproject.toml, etc.); if none, skip and note the gap |
 | Work items had hidden dependency on incomplete items | Step 2: read blocked-by relationships from `/story` issues; implement in dependency order |
 | Item interrupted mid-implementation by the user | REFERENCE Recovery: re-read the working tree from disk; keep GREEN items, ask one question with a recommendation for incomplete ones |
-| Commit conflicts with uncommitted work not from this session | Step 3.6: warn user about existing dirty state; ask how to handle before committing |
+| Commit conflicts with uncommitted work not from this session | REFERENCE §3g: warn user about existing dirty state; ask how to handle before committing |
 | PRD Traceability shows ungrilled or unsliced state | Step 1: flag the gap in output but proceed — implement is not blocked by missing upstream steps |
 | User expected /review to run automatically | Step 5: dispatch /review as a recommendation (per no-auto-chain convention); do not auto-run it |
 

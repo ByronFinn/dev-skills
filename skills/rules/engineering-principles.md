@@ -2,7 +2,7 @@
 
 Single source for the principle definitions applied by `/review`, `/improve-architecture`, and `/implement` (design-time plus its post-green `refactor-safe` pass). Consuming skills link here; a principle's meaning, signals, caveats, and phase live together in its entry (anti-patterns.md #38).
 
-**Thresholds live in one place**: [improve-architecture/REFERENCE.md §3.2](../improve-architecture/REFERENCE.md) owns the numeric scan cuts. An entry here states the shape of a violation; the scanner owns the cut.
+**Thresholds live in one place**: [improve-architecture/REFERENCE.md §2.2](../improve-architecture/REFERENCE.md) owns the numeric scan cuts. An entry here states the shape of a violation; the scanner owns the cut.
 
 ## How to Apply
 
@@ -22,7 +22,7 @@ One owner per scope, so the two `/review` perspectives never report the same ite
 |---|---|
 | `/review` Code Review Sub-Agent — local to the diff | SRP, LSP, ISP, DRY, KISS, YAGNI, LoD, Composition over Inheritance, Explicit over Implicit, Fail Fast, Immutability & Pure Functions |
 | `/review` Impact Review Sub-Agent — cross-module | DIP, OCP, newly introduced abstractions and seams, new coupling |
-| `/improve-architecture` | The mechanically detectable signal for each of the 13 (thresholds in [REFERENCE.md §3.2](../improve-architecture/REFERENCE.md)) |
+| `/improve-architecture` | The mechanically detectable signal for each of the 13 (thresholds in [REFERENCE.md §2.2](../improve-architecture/REFERENCE.md)) |
 | `/implement` design-time | Every principle, in design-time terms while writing new code |
 | `/implement` post-green refactor pass | Every entry whose Phase is `refactor-safe` — read the Phase field, not a copied list |
 

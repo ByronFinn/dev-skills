@@ -228,6 +228,6 @@ graph TD
     M2 --> C
 ```
 
-- The three ticket types, their blocking order, and the suite-green rationale are defined once in [SKILL.md §Vertical Slicing](SKILL.md) — the diagram above fixes the dependency graph.
+- The three ticket types, their blocking order, and the suite-green rationale are defined once in [SKILL.md §Vertical Slice Rules](SKILL.md) — the diagram above fixes the dependency graph.
 
 If even a batch can't stay green alone, keep the sequence but let the batch tickets share an integration branch; green is promised only at the batch boundary.

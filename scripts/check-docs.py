@@ -202,7 +202,7 @@ def check_scan_tags() -> None:
     known = {principle_key(h) for h in catalog_entries()}
     known |= {"Composition", "Explicit", "Fail Fast", "Immutability", "Deep modules", "LoD"}
     text = SCAN_TABLE.read_text(encoding="utf-8")
-    table = re.search(r"### 3\.2 Design Debt Signals(.*?)\n\n", text, re.S)
+    table = re.search(r"### 2\.2 Design Debt Signals(.*?)\n\n", text, re.S)
     if not table:
         check("§3.2 table found", False)
         return

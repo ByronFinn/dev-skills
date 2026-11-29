@@ -45,7 +45,7 @@ Phase view of the same routing. Trigger words live in each skill's `description`
 | Build | `implement` · `story` output feeds it |
 | Completion (post-build) | `review` |
 | Bug fix (diagnostic) | `debug` → `review` (optional) |
-| Architecture health (maintenance) | `improve-architecture` |
+| Architecture governance (maintenance) | `improve-architecture` |
 | Writing & editing (cross-phase) | `write` |
 
 ## Common Sequences
@@ -173,7 +173,7 @@ Format files and update targets per skill. (Role and routing: see "Route by Work
 | `implement` | — | Code + commits + PRD and issue status updates |
 | `review` | — | Merged report + local docs + remote updates only when explicitly authorized |
 | `debug` | — | Root cause report + code fix |
-| `improve-architecture` | — | Architecture report + PRD `Arch reviewed by` field (when findings link to a PRD) |
+| `improve-architecture` | — | Architecture report (scan-only) or converged architecture via campaign batches + `docs/governance/` records + commits; PRD `Arch reviewed by` field (when findings link to a PRD) |
 | `write` | — | Edited prose only (no change list) |
 
 > **Format Files column**: "—" means the skill's output format is embedded in REFERENCE.md rather than in a separate *-FORMAT.md file. Skills with named format files (PRD-FORMAT.md, STORY-FORMAT.md, etc.) use them as bilingual templates shared with the user.
