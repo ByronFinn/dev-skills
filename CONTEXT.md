@@ -40,20 +40,13 @@ A durable note capturing technical best practices for one **stack × topic × ma
 
 **Related terms**: Stack, Topic, INDEX, TL;DR, Authoritative Source
 
-**Anti-patterns**:
-- Don't write a record whose verdict needs a branching matrix ("in case A do X, in case B do Y") — the topic is too broad, split it
-- Don't cite a non-authoritative source (blog, tutorial, SO answer) as decision evidence
-- Don't drop the major version from the filename — INDEX reads version from the filename
-- Don't edit an existing record to "update" it for a new major — create a new `-<newmajor>.md` record instead; the old record stays frozen as historical truth
+**Operational rules** — topic breadth, immutability, the filename contract, and source tiers live with their producer: [research/SKILL.md Gotchas](skills/research/SKILL.md) and [RESEARCH-FORMAT.md](skills/research/RESEARCH-FORMAT.md).
 
 ### Stack
 
-A **leaf technology unit** — a single library, framework, or language with its own independent version number and official source. Examples: `react`, `next`, `postgres`, `go`, `cpp`. A composite platform (e.g. Next.js = React + framework) is **not** one stack; it decomposes into its leaf units, each carrying independent version and source. Stack names are slug-cased (lowercase, hyphenated, special chars and dots stripped): `C++` → `cpp`, `Node.js` → `nodejs`, `PostgreSQL` → `postgres`, `.NET` → `dotnet`.
+A **leaf technology unit** — a single library, framework, or language with its own independent version number and official source. A composite platform (e.g. Next.js = React + framework) is **not** one stack; it decomposes into its leaf units, each carrying independent version and source. Stack names are slug-cased — the exact casing rules and examples are owned by [RESEARCH-FORMAT.md](skills/research/RESEARCH-FORMAT.md).
 
 **Related terms**: Research Record, Topic
-
-**Anti-patterns**:
-- Don't create a composite stack slug like `react-nextjs` — decompose into separate leaf stacks
 
 ### Topic
 
@@ -80,10 +73,6 @@ A source whose authority derives from the technology's official maintainers, not
 **Decision rule**: every verdict needs at least one Tier 1 source with a directly accessible URL as primary evidence; Tier 2 only supplements. The full per-record contract lives in [RESEARCH-FORMAT.md §Sources](skills/research/RESEARCH-FORMAT.md).
 
 **Related terms**: Research Record
-
-**Anti-patterns**:
-- Don't cite a Tier 2 source as the sole basis for a verdict
-- Don't cite a source without a directly accessible URL pointing to the specific page, not a homepage
 
 ## Domain Glossary
 
