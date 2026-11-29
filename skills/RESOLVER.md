@@ -31,7 +31,7 @@ Priority when multiple skills could match:
 | Issues or PRD ready for implementation, "implement this", test-first implementation request / 实现 / 编码实现 / 开发 / 开始写代码 | `implement` | Test-first per seam where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + test per item, dispatch /review, commit per seam. |
 | Error, crash, failing test, regression, anomalous behavior, “used to work” | `debug` | Unknown root cause must be diagnosed before fixing. |
 | Diff, staged/unstaged changes, completed work, merge readiness, release readiness | `review` | Parallel three-perspective sub-agent review: Test Review ∥ Code Review ∥ Impact Review. |
-| Periodic health check, design debt scan, architecture review, proactive cleanup candidates | `improve-architecture` | Produce architecture improvement report and deepening opportunities. |
+| Architecture health, design debt, entropy-reduction / governance campaign, periodic cleanup | `improve-architecture` | Governance campaign: scan (debt signals + governance property signals + ADR compliance) → closed-loop batches (lowest-complexity plan → migrate callers → delete superseded → verify gates → enforce norms → record). Scan-only report is a valid stopping point. |
 | Prose editing, polish, remove AI tone, rewrite, proofread, release notes, tweet, document review, localization copy | `write` | Rewrite and polish prose in Chinese or English; remove AI-like wording; review product localization. |
 
 ## Route by Workflow Phase
@@ -99,10 +99,11 @@ It writes disposable code; the verdict (selection or elimination) plus evidence 
 /debug → root cause known → fix/regression test → /review (optional)
 ```
 
-**Periodic maintenance:**
+**Periodic maintenance / governance campaign:**
 ```
-/improve-architecture → review report → /grill (if terminology/ADR decisions) → /story (if approved improvements) → /implement (optional)
+/improve-architecture → report → /grill (if terminology/ADR decisions) → /story (if approved improvements) → /implement (optional)
 ```
+Under a campaign directive, `/improve-architecture` runs its own closed-loop batches (migrate → delete → verify → enforce → record, one commit each) until the task pool converges; only plan-shaped findings route onward to the chain above.
 
 **Note on sub-agent orchestration:** `/review` internally dispatches three parallel sub-agents (Test Review, Code Review, Impact Review), each independently re-reading all shared context, then merges their reports for human adjudication.
 

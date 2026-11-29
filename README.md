@@ -98,7 +98,7 @@ That's it. Each skill is triggered by a **slash command** and stops when done �
 | **implement** | `/implement` | Issues / PRD → Implemented code + commits | Test-first per seam where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + tests per item, commit per seam, dispatch /review at the end. |
 | **review** | `/review` | Diff → Merged 3-perspective report | Parallel sub-agents: Test Review ∥ Code Review ∥ Impact Review. Merge with contradiction highlighting for human adjudication. |
 | **debug** | `/debug` | Error/crash/regression → Fix + regression test | 6-phase systematic loop: reproduce → hypothesize → instrument → fix → test → cleanup. Bisect and scope-scan modes. |
-| **improve-architecture** | `/improve-architecture` | Codebase + PRDs + ADRs → Architecture report | Scan for design debt, ADR compliance, and deepening opportunities. Blocking / High / Medium priorities with scope estimates. |
+| **improve-architecture** | `/improve-architecture` | Codebase + PRDs + ADRs → Converged architecture (per-batch commits) | Governance campaign: scan design debt, governance properties, and ADR compliance, then closed-loop batches — lowest-complexity plan, migrate callers, delete superseded, verify gates, enforce norms, record. Scan-only report is a valid stop. |
 | **write** | `/write` | Draft prose → Edited prose | Strip AI tone, polish, rewrite. Supports Chinese and English. Release notes, launch/social copy, localization, document review. |
 
 ---
@@ -125,7 +125,7 @@ Skills compose into standard engineering workflows. Each skill **stops** after i
 | **Direct breakdown** | `/story` → `/implement` → `/review` | You already have a clear plan, skip brainstorming, automated implementation |
 | **Bug fix** | `/debug` → `/review` (optional) | Error, crash, regression — find root cause first |
 | **Technical investigation** | `/research` → `/think` (consumes INDEX) | Persist best-practice knowledge for reuse |
-| **Architecture health** | `/improve-architecture` → `/grill` → `/story` → `/implement` | Periodic design debt scan |
+| **Architecture governance** | `/improve-architecture` (campaign loop) | Periodic design-debt scan or entropy-reduction campaign; plan-shaped findings route to `/grill` → `/story` → `/implement` |
 
 ### Pipeline Diagram
 

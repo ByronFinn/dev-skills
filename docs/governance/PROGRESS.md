@@ -29,3 +29,13 @@
 **验证**：`check-docs.py` 全 PASS（含重挂后的 refactor-phase 指针检查）；`eval_skills.py --level all --iteration 52` hard 0 失败，soft 失败 11 条与 iteration 51 基线完全一致（Level T IDF 代理噪声，非本轮回归），tdd 评测记录 29 → 0。独立复审：进行中（见任务池）。
 
 **提交**：本批次独立 commit（见 git log）。
+
+## Round 2 — 治理教义落为技能（2026-11-29）
+
+**决策**：[ADR-0006](../adr/0006-architecture-governance-campaign.md)。
+
+**闭环执行**：`improve-architecture` 从"扫描-报告"升级为"治理战役"——SKILL.md 重写（闭环批次契约、7 步循环、扫描外报告停止点、决策外溢待确认机制、破坏性操作授权边界）；REFERENCE.md 保留 §3.1-3.4 全部扫描机制与锚点，新增 §3.5 治理属性信号表（8 项系统级信号，含"文档记目标不记事实"，消费 rules/writing-skills.md）与 Step 5/6（方案规划 + Deletion Test + 迁移完整性清单 + 防回归固化）、Acceptance Criteria 清单、State Files 约定。RESOLVER 行与序列、AGENTS.md 树/管线、双语 README 同步。`docs/governance/` 状态文件建立。
+
+**验证**：check-docs.py 全 PASS（§3.2 锚点保留使 check_scan_tags 与 engineering-principles 引用零失效）；eval it.53 hard 0 失败（soft 与基线一致）；触发面改写后触发评测随 it.53 执行。
+
+**待确认**：tcmsp-168 部署验证仍不可达（环境无该主机记录），以双门禁替代——见 Round 0 环境假设。

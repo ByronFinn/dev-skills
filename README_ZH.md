@@ -88,7 +88,7 @@ npx skills@latest add ByronFinn/dev-skills
 | **implement** | `/implement` | Issues / PRD → 已实现代码 + 提交 | 适合的 seam 测试优先（失败测试 → 最小实现 → refactor-safe 重构），其余直接实现；每项执行类型检查和测试，逐 seam 提交，最后调度 /review。 |
 | **review** | `/review` | Diff → 合并的三方评审报告 | 并行子代理：测试评审 ∥ 代码评审 ∥ 影响评审。合并报告并以矛盾高亮供人工裁决。 |
 | **debug** | `/debug` | 报错/崩溃/回归 → 修复 + 回归测试 | 六阶段系统循环：复现 → 假设 → 埋点 → 修复 → 测试 → 清理。支持二分定位和范围扫描模式。 |
-| **improve-architecture** | `/improve-architecture` | 代码库 + PRDs + ADRs → 报告 | 扫描设计债务、ADR 合规性和深化机会。按阻塞/高/中优先级划分并附范围估算。 |
+| **improve-architecture** | `/improve-architecture` | 代码库 + PRDs + ADRs → 收敛后的架构（逐批次提交） | 治理战役：扫描设计债务、治理属性信号与 ADR 合规性，然后闭环批次执行——最低复杂度方案、迁移全部调用方、删除被替代实现、验证门禁、固化规范、记录决策。仅扫描出报告也是有效停止点。 |
 | **write** | `/write` | 草稿 → 润色后文稿 | 去除 AI 腔调、润色、重写。支持中英文。发布说明、宣发/社交文案、本地化、文档审校。 |
 
 ---
@@ -115,7 +115,7 @@ npx skills@latest add ByronFinn/dev-skills
 | **直接拆分** | `/story` → `/implement` → `/review` | 已有明确方案，跳过构思环节，自动实现 |
 | **缺陷修复** | `/debug` → `/review` (可选) | 报错、崩溃、回归——先定位根因 |
 | **技术调研** | `/research` → `/think` (消费 INDEX) | 持久化最佳实践知识供复用 |
-| **架构健康检查** | `/improve-architecture` → `/grill` → `/story` → `/implement` | 定期设计债务扫描 |
+| **架构治理** | `/improve-architecture`（战役循环） | 定期设计债务扫描或降熵治理战役；方案型发现路由到 `/grill` → `/story` → `/implement` |
 
 ### 流程示意图
 

@@ -5,11 +5,8 @@
 ## A 组 — 已完成
 
 - ~~删除 tdd 技能 + 全调用方迁移（ADR-0005）~~ — Round 1 完成，门禁全绿。
-
-## B 组 — 治理技能（Round 2 计划）
-
-- **B1 (P0) 将第一部分治理教义落为技能**：重写 `improve-architecture`（SKILL.md + REFERENCE.md）为「架构降熵战役」教义——扫描（保留 §3.2 信号表与阈值单源）→ 熵分类（SSOT / Canonical / Deep Modules / 内聚耦合 / 变更局部性 / 删除优先 / 可执行架构）→ 闭环批次（迁移 → 删除 → 独立复审 → 验证 → 防回归约束 → 记录）→ Deletion Test → 待确认事项外溢。理由（第一性原理）：improve-architecture 的"扫描-报告"语义是治理战役的子集，另立新技能会制造平行实现；占用既有技能槽位 = Canonical Implementation。配套：RESOLVER 行改写、README/AGENTS 同步、触发评测轮。
-- **B2 (P1) RESOLVER「架构健康」行与 improve-architecture 新产出对齐**（进度文件/ADR/任务池成为其产出之一）。
+- ~~B1: 治理教义落为技能（ADR-0006）~~ — Round 2 完成：improve-architecture 重写为治理战役技能（闭环批次 + §3.5 治理属性信号 + Deletion Test + 待确认外溢 + docs/governance 状态文件）；RESOLVER/AGENTS/README 路由同步；触发评测轮 it.53 通过。
+- ~~B2: RESOLVER 架构健康行对齐~~ — Round 2 完成（战役循环语义 + 方案型发现路由说明）。
 
 ## C 组 — 文档记目标、不记代码事实（Round 3 计划）
 

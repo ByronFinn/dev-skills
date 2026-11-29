@@ -55,7 +55,7 @@ skills/
 ├── debug/                       # Root cause analysis and fix skill
 │   ├── SKILL.md
 │   └── REFERENCE.md
-├── improve-architecture/        # Architecture improvement skill
+├── improve-architecture/        # Architecture governance campaign skill (entropy scan → closed-loop batches → enforcement)
 │   ├── SKILL.md
 │   └── REFERENCE.md
 └── write/                       # Prose editing skill (rewrite, de-AI, review, release notes)
@@ -94,7 +94,7 @@ Technical research:   research → (immutable record + INDEX) → think (queries
 Design doubt:         think → have-a-try → grill → story → implement → review  (optional: minimal demo settles divergences — selects or eliminates; also enterable mid-grill, post-research, mid-build)
 Direct breakdown:     story → implement → review → (release)
 Bug/regression:       debug → review (optional)
-Architecture health:  improve-architecture → grill/story/implement (if approved)
+Architecture governance:  improve-architecture (campaign loop; plan-shaped findings → grill/story/implement)
 Writing & editing:    write → (polished prose, release notes, or review report)
 ```
 
