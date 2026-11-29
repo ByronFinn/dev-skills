@@ -90,5 +90,5 @@ A source whose authority derives from the technology's official maintainers, not
 ```
 Orchestrator --sequences--> Sub-Agent
 Review Orchestrator --parallel--> Test Review ∥ Code Review ∥ Impact Review
-Issue --contains--> Acceptance Criteria --implemented_by--> /implement per-seam loop (test-first → refactor-safe → typecheck → test → commit)
+Issue --contains--> Acceptance Criteria --implemented_by--> /implement per-seam loop (implement + test → refactor-safe → typecheck → test → commit)
 ```

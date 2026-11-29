@@ -31,7 +31,7 @@ AI 编码代理功能强大但缺乏一致性：跳过规划、忘记领域上�
 |---|---|---|
 | **先思后码** | `/think` | 充分构思再动手 |
 | **先挑战再实现** | `/grill` | 用领域模型挑战方案 |
-| **先编排再编码** | `/implement` | 逐 seam 测试优先（红 → 绿 → refactor-safe 重构），类型检查，提交，最后评审 |
+| **先编排再编码** | `/implement` | 逐 seam 实现加测试（refactor-safe 重构），类型检查，提交，最后评审 |
 | **先评审再合并** | `/review` | 并行三方评审 |
 | **先定位根因再修复** | `/debug` | 系统化调试，可复现反馈闭环 |
 | **先调研再承诺** | `/research` | 从权威信源捕获最佳实践并持久化 |
@@ -85,7 +85,7 @@ npx skills@latest add ByronFinn/dev-skills
 | **have-a-try** | `/have-a-try` | 设计问题 → 答案（原型→删除） | 构建一次性原型来回答一个设计问题——逻辑探针、UI 变体、基准测试或关注点 SPIKE。完成后删除。 |
 | **grill** | `/grill` | PRD → 验证后的 PRD + CONTEXT.md + ADRs | 以"对抗性视角"审读 PRD，提取每一个未决问题、假设和模糊术语，逐一解决至穷尽。 |
 | **story** | `/story` | PRD 或描述 → 垂直切片 Issue | 将方案拆分为可独立执行的问题（贯穿所有层的 tracer bullet）。按依赖顺序发布。 |
-| **implement** | `/implement` | Issues / PRD → 已实现代码 + 提交 | 适合的 seam 测试优先（失败测试 → 最小实现 → refactor-safe 重构），其余直接实现；每项执行类型检查和测试，逐 seam 提交，最后调度 /review。 |
+| **implement** | `/implement` | Issues / PRD → 已实现代码 + 提交 | 逐 seam 实现并随实现书写测试（实现 + 测试 → refactor-safe 重构 → 类型检查 → 测试 → 提交）；最后调度 /review。 |
 | **review** | `/review` | Diff → 合并的三方评审报告 | 并行子代理：测试评审 ∥ 代码评审 ∥ 影响评审。合并报告并以矛盾高亮供人工裁决。 |
 | **debug** | `/debug` | 报错/崩溃/回归 → 修复 + 回归测试 | 六阶段系统循环：复现 → 假设 → 埋点 → 修复 → 测试 → 清理。支持二分定位和范围扫描模式。 |
 | **improve-architecture** | `/improve-architecture` | 代码库 + PRDs + ADRs → 收敛后的架构（逐批次提交） | 治理战役：扫描设计债务、治理属性信号与 ADR 合规性，然后闭环批次执行——最低复杂度方案、迁移全部调用方、删除被替代实现、验证门禁、固化规范、记录决策。仅扫描出报告也是有效停止点。 |
@@ -105,7 +105,7 @@ npx skills@latest add ByronFinn/dev-skills
               /research (INDEX 未命中)    /have-a-try (设计疑问)
 ```
 
-`/implement` 处理逐 seam 执行：适合的 seam 测试优先，不适合的直接实现；每项执行类型检查和测试，逐 seam 提交，最后调度 `/review`。
+`/implement` 处理逐 seam 执行：实现 + 测试 → refactor-safe 重构 → 类型检查 → 测试 → 逐 seam 提交，最后调度 `/review`。
 
 ### 常用流程
 
@@ -173,7 +173,7 @@ npx skills@latest add ByronFinn/dev-skills
 | 🏗️ 架构健康检查 / 设计债务 | `/improve-architecture` |
 | ✍️ 写作润色 / 去 AI 腔 | `/write` |
 
-> **完整消歧规则**详见 [`skills/RESOLVER.md`](skills/RESOLVER.md)，涵盖 Bug vs 测试优先、Grill vs Review、Think vs Research 等边界情况。
+> **完整消歧规则**详见 [`skills/RESOLVER.md`](skills/RESOLVER.md)，涵盖 Bug vs 新行为、Grill vs Review、Think vs Research 等边界情况。
 
 ---
 

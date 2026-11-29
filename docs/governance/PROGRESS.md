@@ -55,6 +55,16 @@ CONTEXT.md 的 Research Record / Stack / Authoritative Source 条目自带镜像
 
 **验证**：it.57 全绿（hard 0 失败，soft 与基线一致）。
 
+## Round 7 — implement 去 TDD 化（2026-11-29，收敛后新增批次）
+
+**触发**：维护者指示 implement 不再使用 tdd 模式。上方收敛审计表反映 R0-R6 收敛时点；本批为指示驱动的新闭环。
+
+**决策**：[ADR-0007](../adr/0007-remove-test-first-from-implement.md)（部分取代 ADR-0005 的 Decision 第 2 条）。
+
+**闭环执行**：implement 逐 seam 循环收敛为单一路径「implement + test → refactor-safe pass → typecheck → test → commit」；testability assessment（原 §3a）与 RED→GREEN（原 §3b）删除，测试写法精华（公开接口、一行为一测试、测试须真正锻炼新行为）折叠进 Test 步骤，无测试性行为的项显式声明缺口；refactor-safe pass 保留（engineering-principles Phase 字段 + check-docs 门禁强制，删除项未通过 Deletion Test）。全部活引用迁移：RESOLVER ×7（路由行、执行段、序列、三处消歧、技能清单 Format Contract 行）、AGENTS ×4、README 双语 ×8、CONTEXT.md 关键关系、story / have-a-try / debug ×3 / think ×3；commit 模板与输出模板去 test-first 标签。rules/、review、PRD-FORMAT、check-docs.py、eval_skills.py、评测数据集经核验无 test-first 残留（零改动）。
+
+**验证**：`check-docs.py` 全 PASS（refactor-phase 指针检查在新 §3c 上继续成立）；`eval_skills.py --level all --iteration 58` hard 0 失败，S 200/200、W 34/34，11 条 soft 失败与 iteration-057 基线集合完全一致（Level T IDF 代理噪声，非本轮回归），summary 全指标与基线相同。
+
 ## 收敛审计（对照治理目标验收标准）
 
 | 验收标准 | 证据 | 状态 |
@@ -66,7 +76,7 @@ CONTEXT.md 的 Research Record / Stack / Authoritative Source 条目自带镜像
 | 业务逻辑与 UI/存储/框架/外部服务解耦 | 不适用于纯 Markdown 仓库（无运行时）；等价项为「技能与宿主平台细节解耦」，由 anti-pattern #19（公共表面泄漏）+ writing-skills 分发约束承担 | ✅（等价） |
 | 新增功能可以在明确的模块边界内完成 | AGENTS.md File Conventions + Contributing 清单；新技能接入有固定路径 | ✅ |
 | 关键架构规范具备自动化防回归检查 | check-docs.py 12 类检查（含新增 no-README-trees、refactor-phase 指针）+ eval_skills 四级评测，每批次强制运行 | ✅ |
-| 现有功能、数据兼容性和对外契约得到保留 | 11 个技能契约不变（tdd 的测试优先以更轻形态并入 implement）；每批基线绿→绿；独立复审确认 | ✅ |
+| 现有功能、数据兼容性和对外契约得到保留 | 11 个技能契约不变（R6 时点：tdd 的测试优先以更轻形态并入 implement；R7 已按 ADR-0007 移除该模式）；每批基线绿→绿；独立复审确认 | ✅ |
 
 **结论**：高价值治理任务全部收敛；剩余待办均为低价值（D10）或待外部决策（D11、tcmsp-168），见 TASKS.md。
 

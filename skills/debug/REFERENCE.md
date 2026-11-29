@@ -154,11 +154,11 @@ If correct seam exists:
 4. See it pass
 5. Run Phase 1 feedback loop on original (non-minimal) scenario
 
-**Regression test vs `/implement` test-first seam:**
+**Regression test vs `/implement` per-seam tests:**
 
-The regression test in `/debug` is a **targeted verification** — a single test that proves the specific bug is fixed (fails on old code, passes on fix). It is deliberately simpler than implementing new behavior test-first:
+The regression test in `/debug` is a **targeted verification** — a single test that proves the specific bug is fixed (fails on old code, passes on fix). It is deliberately simpler than implementing new behavior with its per-seam tests:
 
-| Aspect | Debug regression test | `/implement` test-first seam |
+| Aspect | Debug regression test | `/implement` per-seam tests |
 |--------|----------------------|-------------------------------|
 | Scope | One bug, one test | One acceptance criterion or seam, as many scenarios as needed |
 | Scenario design | Not needed — the bug already defines the scenario | Derived from acceptance criteria |

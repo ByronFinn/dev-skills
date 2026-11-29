@@ -28,7 +28,7 @@ Priority when multiple skills could match:
 | Any other divergence running code can settle (→ CUSTOM) | `have-a-try` | Synthesized minimal experiment per the four-question rules in its REFERENCE. |
 | Existing PRD/plan/terminology/domain model/ADR questions, “challenge this plan”, “is this design sound?” | `grill` | Stress-test plan against domain language and decision records. |
 | Completed PRD or clear feature description needing tickets, issue breakdown, implementation tasks, vertical slices | `story` | Convert plan into executable Issues. Accepts PRD or direct description. |
-| Issues or PRD ready for implementation, "implement this", test-first implementation request / 实现 / 编码实现 / 开发 / 开始写代码 | `implement` | Test-first per seam where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + test per item, dispatch /review, commit per seam. |
+| Issues or PRD ready for implementation, "implement this" / 实现 / 编码实现 / 开发 / 开始写代码 | `implement` | Implements each seam with tests alongside (implement + test → refactor-safe pass → typecheck → test → commit), dispatch /review, commit per seam. |
 | Error, crash, failing test, regression, anomalous behavior, “used to work” | `debug` | Unknown root cause must be diagnosed before fixing. |
 | Diff, staged/unstaged changes, completed work, merge readiness, release readiness | `review` | Parallel three-perspective sub-agent review: Test Review ∥ Code Review ∥ Impact Review. |
 | Architecture health, design debt, entropy-reduction / governance campaign, periodic cleanup | `improve-architecture` | Governance campaign: scan (debt signals + governance property signals + ADR compliance) → closed-loop batches (lowest-complexity plan → migrate callers → delete superseded → verify gates → enforce norms → record). Scan-only report is a valid stopping point. |
@@ -61,10 +61,10 @@ Skills don't auto-chain by default: each skill stops and waits for the user to t
 ```
 /think → user approves → /grill → /story → /implement → /review → merge/release
 ```
-`/implement` handles per-seam execution: test-first where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + tests after each item, commit per seam, then `/review` at the end.
+`/implement` handles per-seam execution: implement + test → refactor-safe pass → typecheck → test → commit per seam, then `/review` at the end.
 
 ```
-/implement → per-seam [test-first|direct → refactor-safe pass → typecheck → test → commit] → full test suite → /review
+/implement → per-seam [implement + test → refactor-safe pass → typecheck → test → commit] → full test suite → /review
 ```
 
 `/think` Step 5 queries `docs/research/INDEX.md` first; on a hit it reuses the TL;DR, on a miss it may suggest `/research` to persist a durable record before committing to an approach.
@@ -111,19 +111,19 @@ Under a campaign directive, `/improve-architecture` runs its own closed-loop bat
 
 **"实现 / implement" conflict (`implement` vs `story`):**
 - User has multiple issues/seams from `/story`, wants end-to-end execution (typecheck, test, commit, review) → `/implement`.
-- User has one well-defined criterion and wants it implemented test-first → `/implement` (its per-seam loop is test-first where suitable).
+- User has one well-defined criterion and wants it implemented now → `/implement` (its per-seam loop covers implementation, tests, and commit).
 - User has an idea that still needs breaking into tickets → `/story`.
 - Rule of thumb: `/story` splits the work, `/implement` executes it — one item or many.
 
 **Bug/test failure conflict (`debug` vs `implement`):**
 - Root cause unknown, failing test unexplained, regression, crash, or anomaly → `/debug`.
-- Root cause known (or never existed) and the user wants new behavior implemented test-first → `/implement`.
+- Root cause known (or never existed) and the user wants new behavior implemented → `/implement`.
 - During `/debug`, the fix phase may write a targeted regression test; do not switch to `/implement` unless the fix grows new features or changes acceptance criteria.
 
 **"验证一下 / try it" conflict (`have-a-try` vs `think` vs `implement`):**
 - Vague idea, multiple paths, not sure *what* to build → `/think` (pure conversation, no code, produces a PRD).
 - A divergence — conflicting options or a contested claim — that's cheaper to settle by *running* code than by reasoning (state machine edge, what a page looks like, which option is faster, whether an option survives a concern) → `/have-a-try` (minimal demo on the contested point; LOGIC probe / UI variants / BENCH / SPIKE / synthesized — selects or eliminates).
-- Accepted behavior with known requirements, want a proper test-first implementation → `/implement` (production code, tests, per-seam commits).
+- Accepted behavior with known requirements, want a proper implementation → `/implement` (production code, tests, per-seam commits).
 - Rule of thumb: `/think` doesn't write code; `/have-a-try` writes disposable code; `/implement` writes production code with tests. If the user says "试一下" but the divergence can't even be named yet, suggest `/think` first.
 
 **“审查” conflict (`grill` vs `review`):**
@@ -190,7 +190,7 @@ Each skill may depend on files or configuration produced by earlier skills. Miss
 | `have-a-try` | `domain.md` | A divergence — conflicting options or a contested claim, settleable by running code | `CONTEXT.md`, `docs/adr/`, PRD | — | — |
 | `grill` | `domain.md` | PRD (`docs/prd/PRD-NNNN-<title>.md`) | `CONTEXT.md`, `docs/adr/` | CONTEXT-FORMAT.md, ADR-FORMAT.md | Creates `CONTEXT.md` and ADRs lazily |
 | `story` | `domain.md`, `repo-map.md`, `issue-tracker.md`, `triage-labels.md` | — | `CONTEXT.md`, PRD | STORY-FORMAT.md (Issue body), minimal PRD | Creates minimal PRD if none exists |
-| `implement` | `domain.md`, `repo-map.md`, `issue-tracker.md` | Issues from `/story` or PRD with Acceptance Criteria | `CONTEXT.md`, ADRs, `docs/research/INDEX.md`, `triage-labels.md` | Issues from `/story`; per-seam test-first commits | PRD Status update (→ `In Progress`), issue status update (→ `Done`), commits |
+| `implement` | `domain.md`, `repo-map.md`, `issue-tracker.md` | Issues from `/story` or PRD with Acceptance Criteria | `CONTEXT.md`, ADRs, `docs/research/INDEX.md`, `triage-labels.md` | Issues from `/story`; per-seam implement + test commits | PRD Status update (→ `In Progress`), issue status update (→ `Done`), commits |
 | `review` | `domain.md`, `repo-map.md` | Code changes (uncommitted, or committed on the current branch) | PRD, `CONTEXT.md`, ADRs, CI configs | Issue body = STORY-FORMAT.md | Updates local docs when verified |
 | `debug` | `domain.md`, `repo-map.md` | Reproducible error or symptom | `CONTEXT.md`, ADRs | — | — |
 | `improve-architecture` | `domain.md`, `repo-map.md` | — | `CONTEXT.md`, `docs/adr/`, `docs/prd/*.md`, `docs/audits/*.md` | — | — |

@@ -85,7 +85,7 @@ Created issues:
 Updated files:
 - docs/prd/PRD-NNNN-<title>.md — child issues updated (Status → Sliced)
 
-Next: Run `/implement` — it implements one issue or many, test-first where suitable.
+Next: Run `/implement` — it implements one issue or many.
 ```
 
 ## Example

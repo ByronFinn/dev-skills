@@ -59,39 +59,22 @@ Also set `Last updated` to today's date.
 
 ## Step 3: Implement Each Seam
 
-### 3a. Testability Assessment
+### 3a. Implementation
 
-For each work item, evaluate all criteria. If **all** are true, the item is test-first suitable:
+1. **Implement the item** — read the issue body or PRD acceptance criteria, then write the code for the seam.
+2. **Apply engineering principles design-time.** Consult [../rules/engineering-principles.md](../rules/engineering-principles.md) while writing; its Consumer & Ownership Map lists `/implement` design-time against every principle. Read each entry's *When NOT to apply* before restructuring anything — the counter-indications are what keep this from becoming speculative abstraction.
 
-- [ ] Acceptance criteria are clearly defined (testable, unambiguous)
-- [ ] Behavior can be tested through public interfaces (API, component props, function signature)
-- [ ] No external integration is required that makes fast test feedback impossible
-- [ ] The expected behavior is deterministic (same input → same output)
-- [ ] The implementation does not primarily consist of configuration, data migration, or UI layout
+### 3b. Testing the Seam
 
-If test-first suitable → proceed to 3b. If not → proceed to 3c. Both paths converge at 3d.
+Write the tests alongside the implementation — verify the behavior as it is built; do not defer all tests to the end:
 
-### 3b. Test-First Implementation (RED → GREEN)
+1. **Derive the tests from the acceptance criteria** (issue body or PRD). One behavior per test, through public interfaces (API, component props, function signature) — not internals — so tests survive refactors. Test real integrations where feasible; mocks stub out the behavior being verified.
+2. **Run them to GREEN** — new and neighboring tests all pass.
+3. **Confirm the tests exercise the new behavior** — they must fail if the behavior breaks. A suite that passes vacuously verifies nothing.
 
-Write the failing test before the implementation. One behavior per test, through public interfaces:
+If the item has no testable behavior at a public boundary (pure configuration, data migration, UI layout), say so explicitly in the output — the stated gap is the evidence, not silence.
 
-1. **Write the failing test** — derive it from the acceptance criteria (issue body or PRD). Run it: RED. A test that passes immediately tests nothing new — fix the test, not the code.
-2. **Implement minimally** — the smallest change that turns the test GREEN. No speculative generality.
-3. **Run the item's tests** — new and neighboring tests all GREEN.
-
-Test behavior through public interfaces, not internals — tests should survive refactors. Test real integrations where feasible; mocks stub out the behavior being verified.
-
-### 3c. Direct Implementation (with Tests)
-
-When an item is not test-first suitable:
-
-1. **Understand the behavior** — read the issue body or PRD acceptance criteria
-2. **Write tests alongside the code** — verify the behavior as it is built; do not defer all tests to the end
-3. **Run tests** — ensure all tests pass (both new and existing)
-
-**Apply engineering principles design-time.** Consult [../rules/engineering-principles.md](../rules/engineering-principles.md) while writing; its Consumer & Ownership Map lists this path against every principle, in design-time terms. Read each entry's *When NOT to apply* before restructuring anything — the counter-indications are what keep this from becoming speculative abstraction.
-
-### 3d. Refactor-Safe Pass
+### 3c. Refactor-Safe Pass
 
 While the item is GREEN and before committing, do a structure-only cleanup pass:
 
@@ -101,7 +84,7 @@ While the item is GREEN and before committing, do a structure-only cleanup pass:
 
 Skip the pass when nothing warrants restructuring — no ceremony for its own sake.
 
-### 3e. Typechecking
+### 3d. Typechecking
 
 After the refactor-safe pass:
 
@@ -116,7 +99,7 @@ After the refactor-safe pass:
 
 If no typechecker is detected, skip silently and note the absence in the output.
 
-### 3f. Testing
+### 3e. Testing
 
 After typechecking passes:
 
@@ -128,14 +111,14 @@ After typechecking passes:
 
 **Verify the artifact, not just the source** (anti-pattern #17) — ensure the test runner actually executed and reported results. Paste the output as evidence (anti-pattern #6 — claim without evidence).
 
-### 3g. Committing
+### 3f. Committing
 
 Commit with a descriptive message:
 
 ```
 [PRD-NNNN] <seam title> — <summary>
 
-Implemented <what> via <test-first | direct>.
+Implemented <what>.
 <additional context if needed>
 ```
 
@@ -148,7 +131,7 @@ Implemented <what> via <test-first | direct>.
 ```
 [PRD-0003] User subscription data model — schema + CRUD API
 
-Implemented subscription schema, repository, and CRUD API test-first.
+Implemented subscription schema, repository, and CRUD API.
 Closes #42
 ```
 
@@ -197,7 +180,7 @@ Do not auto-run `/review`. Follow the project's convention that skills do not au
 ## Step 6: Output
 
 Produce the output template from SKILL.md, filling in:
-- Each work item with its implementation method and commit hash
+- Each work item with its commit hash
 - PRD reference and current status
 - Full test suite result
 - Next step to `/review`

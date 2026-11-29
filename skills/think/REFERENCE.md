@@ -110,7 +110,7 @@ Determine depth of brainstorming for Simple/Moderate/Complex tasks:
 
 | Complexity | Criteria | Behavior |
 |---|---|---|
-| **Simple** | Clear goal, 1-2 files, clear scope | Ask 1 confirmation question, then finalize a lightweight PRD or recommend `/implement` if user wants test-first implementation |
+| **Simple** | Clear goal, 1-2 files, clear scope | Ask 1 confirmation question, then finalize a lightweight PRD or recommend `/implement` if the user wants it implemented now |
 | **Moderate** | Multiple files, some ambiguity | Light brainstorming — resolve only MVP-critical blocking/preference nodes, however many (or few) that turns out to be |
 | **Complex** | Unclear goal, architecture choices, multiple approaches | Full brainstorming |
 
@@ -419,7 +419,7 @@ Plan approved. Next: Run /grill to challenge and refine this approach.
 **Behavior:**
 - Skip brainstorming entirely
 - State that `/think` is unnecessary for this request
-- Recommend direct implementation outside this skill, or `/implement` if the user wants test-first work
+- Recommend direct implementation outside this skill, or `/implement` if the user wants the work implemented
 
 **Example:** "Fix typo in error message"
 
@@ -432,7 +432,7 @@ Plan approved. Next: Run /grill to challenge and refine this approach.
 
 **Behavior:**
 - Ask 1 confirmation question if needed
-- Finalize a lightweight PRD or recommend `/implement` for test-first implementation
+- Finalize a lightweight PRD or recommend `/implement` for implementation
 - Do not write code inside `/think`
 
 **Example:** "Add retry to this API call"

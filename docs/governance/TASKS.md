@@ -12,6 +12,7 @@
 - ~~C3: AGENTS.md 树压缩~~ — Round 3 完成：退化为目录级（rules/ 保留 checker 强制的文件清单），文件布局交由 File Conventions 表。
 - ~~C4: domain.md 过期快照~~ — Round 3 完成：快照替换为约定陈述（多上下文示例树保留，属约定说明非磁盘镜像）。
 - ~~C5: writing-skills 消费点~~ — Round 3 完成：§3.5 治理属性信号消费 writing-skills "environment is a source of truth"，规则有了扫描消费方。
+- ~~implement 去 TDD 化（ADR-0007）~~ — Round 7 完成（收敛后新增批次，维护者指示驱动）：逐 seam 循环收敛为单一路径「implement + test → refactor-safe pass → typecheck → test → commit」；testability assessment 与 RED→GREEN 删除；全部调用方迁移（RESOLVER ×7 含技能清单行、AGENTS ×4、README 双语 ×8、CONTEXT、story、have-a-try、debug ×3、think ×3）；门禁 it.58 全绿，soft 与基线一致。
 
 ## D 组 — 去重 / 矛盾修复（Round 4 完成）
 

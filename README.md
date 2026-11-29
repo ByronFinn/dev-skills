@@ -41,7 +41,7 @@ AI coding agents are powerful but inconsistent. They skip planning, forget domai
 |---|---|---|
 | **Think** before code | `/think` | Brainstorm and converge before writing anything |
 | **Challenge** before implement | `/grill` | Stress-test plans against domain model |
-| **Orchestrate** before coding | `/implement` | Test-first per seam (red → green → refactor-safe), typecheck, commit, then review |
+| **Orchestrate** before coding | `/implement` | Per-seam implement + test (refactor-safe pass), typecheck, commit, then review |
 | **Review** before merge | `/review` | Parallel three-perspective review |
 | **Root cause** before fix | `/debug` | Systematic debugging with reproducible feedback loops |
 | **Investigate** before commit | `/research` | Capture best practices durably from authoritative sources |
@@ -95,7 +95,7 @@ That's it. Each skill is triggered by a **slash command** and stops when done �
 | **have-a-try** | `/have-a-try` | Design question → Answer (prototype → delete) | Build a throwaway prototype to answer one design question — logic probe, UI variants, benchmark, or concern-checking spike. Delete when done. |
 | **grill** | `/grill` | PRD → Validated PRD + CONTEXT.md + ADRs | Read the PRD with "hostile eyes". Extract every open question, assumption, and vague term — resolve them one at a time until exhaustion. |
 | **story** | `/story` | PRD or description → Vertical-slice Issues | Break a plan into independently executable issues (tracer bullets through all layers). Publish in dependency order. |
-| **implement** | `/implement` | Issues / PRD → Implemented code + commits | Test-first per seam where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + tests per item, commit per seam, dispatch /review at the end. |
+| **implement** | `/implement` | Issues / PRD → Implemented code + commits | Per-seam implement with tests alongside (implement + test → refactor-safe pass → typecheck → test → commit); dispatch /review at the end. |
 | **review** | `/review` | Diff → Merged 3-perspective report | Parallel sub-agents: Test Review ∥ Code Review ∥ Impact Review. Merge with contradiction highlighting for human adjudication. |
 | **debug** | `/debug` | Error/crash/regression → Fix + regression test | 6-phase systematic loop: reproduce → hypothesize → instrument → fix → test → cleanup. Bisect and scope-scan modes. |
 | **improve-architecture** | `/improve-architecture` | Codebase + PRDs + ADRs → Converged architecture (per-batch commits) | Governance campaign: scan design debt, governance properties, and ADR compliance, then closed-loop batches — lowest-complexity plan, migrate callers, delete superseded, verify gates, enforce norms, record. Scan-only report is a valid stop. |
@@ -115,7 +115,7 @@ Skills compose into standard engineering workflows. Each skill **stops** after i
               /research (on INDEX miss)    /have-a-try (design doubt)
 ```
 
-`/implement` handles per-seam execution: test-first where suitable, direct otherwise; runs typechecking and tests after each item, commits per seam, then dispatches `/review`.
+`/implement` handles per-seam execution: implement + test → refactor-safe pass → typecheck → test → commit per seam, then dispatches `/review`.
 
 ### Common Sequences
 
@@ -180,7 +180,7 @@ Route by your **work object** — what you have determines which skill to use:
 | 🏗️ Architecture health / design debt | `/improve-architecture` |
 | ✍️ Prose editing / polish / de-AI | `/write` |
 
-> **Full disambiguation rules** in [`skills/RESOLVER.md`](skills/RESOLVER.md) cover edge cases: Bug vs test-first, Grill vs Review, Think vs Research, and more.
+> **Full disambiguation rules** in [`skills/RESOLVER.md`](skills/RESOLVER.md) cover edge cases: Bug vs new behavior, Grill vs Review, Think vs Research, and more.
 
 ---
 

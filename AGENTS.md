@@ -27,7 +27,7 @@ skills/
 ├── research/                    # Technical investigation → immutable, versioned records + INDEX (+ RESEARCH/INDEX-FORMAT.md)
 ├── grill/                       # Plan validation → CONTEXT.md + ADRs (+ CONTEXT/ADR-FORMAT.md)
 ├── story/                       # Plan-to-issues → vertical slices (+ STORY-FORMAT.md; accepts PRD or direct description)
-├── implement/                   # Workflow orchestration → code + commits (test-first per seam, dispatches /review)
+├── implement/                   # Workflow orchestration → code + commits (implement + test per seam, dispatches /review)
 ├── review/                      # Parallel three-perspective review — sub-agent orchestrator; REFERENCE carries per-sub-agent chapters
 ├── debug/                       # Root cause analysis and fix
 ├── improve-architecture/        # Architecture governance campaign (entropy scan → closed-loop batches → enforcement)
@@ -54,7 +54,7 @@ Skills compose into standard software engineering workflows. The canonical seque
 ```
 First time:           setup-project → (skills configured)
 New feature:          think → grill → story → implement → review → (release)
-                      (implement: per-seam test-first|direct → refactor-safe pass → typecheck → test → commit)
+                      (implement: per-seam implement + test → refactor-safe pass → typecheck → test → commit)
                       (think Step 5 queries research INDEX; on miss may branch to research → think)
 Technical research:   research → (immutable record + INDEX) → think (queries INDEX) or grill (ADR cites research)
 Design doubt:         think → have-a-try → grill → story → implement → review  (optional: minimal demo settles divergences — selects or eliminates; also enterable mid-grill, post-research, mid-build)
@@ -64,7 +64,7 @@ Architecture governance:  improve-architecture (campaign loop; plan-shaped findi
 Writing & editing:    write → (polished prose, release notes, or review report)
 ```
 
-For sub-agent internals (`/review` three-perspective dispatch) and all routing disambiguations (Bug vs test-first, Grill vs Review, Story vs Think, Think vs Have-a-try, Think vs Research), see RESOLVER.md.
+For sub-agent internals (`/review` three-perspective dispatch) and all routing disambiguations (Bug vs new behavior, Grill vs Review, Story vs Think, Think vs Have-a-try, Think vs Research), see RESOLVER.md.
 
 Skills do **not** auto-chain: each skill stops and waits for the user to trigger the next step — including handoffs at completion. Sub-agents within a skill do not share state. Each sub-agent re-reads shared context independently.
 
@@ -112,7 +112,7 @@ When skills are used in target projects, they create and maintain these files:
 | `docs/research/<stack>-<topic>-<major>.md` + `docs/research/INDEX.md` | `research` | Immutable, versioned technical research records + searchable index (authoritative sources only) |
 | `NOTES.md` + PRD `Prototyped by` field | `have-a-try` | Verdict — option selected or eliminated, with evidence and rationale; demo shell deleted, core absorbed, or archived |
 | Issues | `story` | Vertical-slice implementation tickets |
-| Code + commits + PRD/issue status updates | `implement` | Implemented work items via test-first or direct implementation, with typechecking, testing, and per-seam commits |
+| Code + commits + PRD/issue status updates | `implement` | Implemented work items with tests, typechecking, and per-seam commits |
 
 ## Agent skills
 

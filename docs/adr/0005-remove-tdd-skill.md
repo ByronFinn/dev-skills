@@ -8,6 +8,8 @@ Accepted
 
 Supersedes [0002 - Two-Stage Human Review Gate for Test Quality](0002-two-stage-human-review-gate.md) and [0003 - Gate Modes (Full / Fast / Batch)](0003-gate-modes-full-fast-batch.md)（两者的承载技能已删除）.
 
+Partially superseded by [0007 - Remove Test-First Mode from Implement](0007-remove-test-first-from-implement.md)（其 Decision 第 2 条并入的测试优先顺序已移除；tdd 技能删除与 refactor-safe pass 保留不变）.
+
 ## Context（背景）
 
 仓库维护者发起架构治理：以第一性原理审视整个技能集，删除无真实价值的平行实现，让同一语义只保留一个标准实现（Canonical Implementation）。
