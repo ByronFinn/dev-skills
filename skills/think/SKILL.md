@@ -29,7 +29,7 @@ If a question can be answered by exploring the codebase or a quick research pass
 
 ## Process Summary
 
-**Step 0 — Quick assessment.** If the request is Trivial (typo, single-line fix, one obvious approach), tell the user `/think` is unnecessary, recommend direct implementation or `/tdd`, and stop. No PRD created.
+**Step 0 — Quick assessment.** If the request is Trivial (typo, single-line fix, one obvious approach), tell the user `/think` is unnecessary, recommend direct implementation or `/implement`, and stop. No PRD created.
 
 **Step 1 — Auto-collect context.** Explore the codebase (affected modules, existing patterns, constraints) and docs (prior PRDs, README, ADRs) before asking anything. Write findings into the PRD's `What I already know` and `Technical Notes`.
 

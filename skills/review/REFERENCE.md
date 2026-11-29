@@ -626,7 +626,7 @@ When the recommendation is **Request Changes**, guide the user based on severity
 **How to decide "minor" vs "scope change":**
 
 - **Minor**: bugs in existing code, missing test cases, naming issues, small logic errors. The original plan is still valid. Fix issues, then run `/review` again.
-- **Scope change**: the fix requires new features, changes acceptance criteria, or adds requirements not in the original PRD. The plan needs to be updated first. Re-evaluate with `/think` or `/grill`, then `/tdd` → `/review`.
+- **Scope change**: the fix requires new features, changes acceptance criteria, or adds requirements not in the original PRD. The plan needs to be updated first. Re-evaluate with `/think` or `/grill`, then `/implement` → `/review`.
 
 **Escalation paths:**
 - If requirements changed → `/think` or `/grill` to update the plan

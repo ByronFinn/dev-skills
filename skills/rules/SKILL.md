@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 The skill installer ships exactly one thing: a directory containing a `SKILL.md`. Nothing else in a repository reaches installed copies. Without this file, `skills/rules/` stays repository-only and every cross-skill rules link breaks the moment a user installs the set — the shared-rules architecture would work for contributors and fail for everyone else.
 
-Measured with the installer (`--project --copy`, isolated scope): before this file existed, 12 skills installed with `rules/` absent and 3 of `review/SKILL.md`'s rules links dangling; with it, 13 units install, `rules/` is present, and those links resolve. Evidence and the packaging analysis: `docs/audits/2026-09-14-shared-rules-not-installed.md`.
+Measured with the installer (`--project --copy`, isolated scope): before this file existed, the skill set installed with `rules/` absent and 3 of `review/SKILL.md`'s rules links dangling; with it, the bundle ships and those links resolve. Counts as of the 2026-09-14 measurement — 12 skills / 13 units — are in the audit record. Evidence and the packaging analysis: `docs/audits/2026-09-14-shared-rules-not-installed.md`.
 
 Two deliberate deviations from the skill conventions, both because this is not a task skill:
 
@@ -27,9 +27,9 @@ Every file in this directory is listed here. A rules file that is not listed is 
 |---|---|---|
 | `anti-patterns.md` | Cross-skill behavioral constraints (main table + frozen-number Archive) | every skill; cited by number |
 | `entry-protocol.md` | Shared bootstrap: project config, domain docs, upstream-artifact checks | every skill's first step |
-| `sub-agent-runtime.md` | "Sub-agent" = re-read-from-disk discipline, not a scheduler | `tdd`, `review` |
+| `sub-agent-runtime.md` | "Sub-agent" = re-read-from-disk discipline, not a scheduler | `review` |
 | `writing-skills.md` | Authoring discipline: two loads, descriptions, information hierarchy, wording, pruning | contributors and any skill edit |
-| `engineering-principles.md` | Single definition source for SOLID/DRY/KISS/YAGNI/LoD/composition/explicit/fail-fast/immutability, plus the gates that keep principle findings from becoming nitpicks | `review`, `improve-architecture`, `tdd`, `implement` |
+| `engineering-principles.md` | Single definition source for SOLID/DRY/KISS/YAGNI/LoD/composition/explicit/fail-fast/immutability, plus the gates that keep principle findings from becoming nitpicks | `review`, `improve-architecture`, `implement` |
 
 ## The rule that governs this directory
 

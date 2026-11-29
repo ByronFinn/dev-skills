@@ -1,6 +1,6 @@
 # Engineering Principles
 
-Single source for the principle definitions applied by `/review`, `/improve-architecture`, `/tdd` (Refactor phase), and `/implement` (direct implementation). Consuming skills link here; a principle's meaning, signals, caveats, and phase live together in its entry (anti-patterns.md #38).
+Single source for the principle definitions applied by `/review`, `/improve-architecture`, and `/implement` (design-time plus its post-green `refactor-safe` pass). Consuming skills link here; a principle's meaning, signals, caveats, and phase live together in its entry (anti-patterns.md #38).
 
 **Thresholds live in one place**: [improve-architecture/REFERENCE.md §3.2](../improve-architecture/REFERENCE.md) owns the numeric scan cuts. An entry here states the shape of a violation; the scanner owns the cut.
 
@@ -23,15 +23,15 @@ One owner per scope, so the two `/review` perspectives never report the same ite
 | `/review` Code Review Sub-Agent — local to the diff | SRP, LSP, ISP, DRY, KISS, YAGNI, LoD, Composition over Inheritance, Explicit over Implicit, Fail Fast, Immutability & Pure Functions |
 | `/review` Impact Review Sub-Agent — cross-module | DIP, OCP, newly introduced abstractions and seams, new coupling |
 | `/improve-architecture` | The mechanically detectable signal for each of the 13 (thresholds in [REFERENCE.md §3.2](../improve-architecture/REFERENCE.md)) |
-| `/tdd` Refactor phase | Every entry whose Phase is `refactor-safe` — read the Phase field, not a copied list |
-| `/implement` direct implementation | Every principle, design-time terms (this path has no Refactor phase behind it) |
+| `/implement` design-time | Every principle, in design-time terms while writing new code |
+| `/implement` post-green refactor pass | Every entry whose Phase is `refactor-safe` — read the Phase field, not a copied list |
 
 **Overlap resolution:** when both review perspectives see the same principle issue, the diff-local instance belongs to Code Review and the cross-module boundary belongs to Impact Review. Chapter 5 already treats "different sub-agents finding different issues" as complementary, not a contradiction.
 
 ## Phase legend
 
 - **design-time** — applies while writing new code.
-- **refactor-safe** — applies in `/tdd`'s Refactor phase: structure changes, behavior and public surface do not.
+- **refactor-safe** — applies in a structure-only refactor pass (the post-green pass in `/implement`): structure changes, behavior and public surface do not.
 - **review** — a judgment to report, never a change to make inside a refactor.
 
 ---

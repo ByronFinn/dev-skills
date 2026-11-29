@@ -44,7 +44,7 @@ The tactics are walked paths, not a closed enum — any decision that running co
 
 - The divergence hasn't formed — candidates can't be named, concerns can't be listed → `/think`.
 - Documentation or an authoritative source settles it as-is (no my-machine / my-load factor) → `/research`.
-- No divergence — behavior is already accepted and needs a proper implementation → `/tdd`.
+- No divergence — behavior is already accepted and needs a proper implementation → `/implement`.
 - Open-ended performance tuning with no candidates to compare ("just make it faster") → `/debug`.
 
 ## Where This Skill Sits
@@ -56,14 +56,14 @@ Evidence flows back to where the divergence was born:
 | `/think` converged but left A-vs-B | after the PRD, before `/grill` | PRD `Prototyped by` + the Open Question closed | `/grill` (back to `/think` if the verdict breaks the plan) |
 | `/grill` hits a decision reasoning can't settle | grill parks the item, hands over | ADR with evidence | resume `/grill` |
 | `/research` narrowed candidates by docs | after the INDEX record | research record cross-ref + ADR/PRD | `/think` or `/grill` |
-| `/story` / `/implement` mid-build local doubt | a local mini try | issue comment / commit | continue the seam (production code via `/tdd`) |
+| `/story` / `/implement` mid-build local doubt | a local mini try | issue comment / commit | continue the seam (production code via `/implement`) |
 
 ## Rules
 
 1. **Throwaway from day one.** Locate the demo close to its target code; name it to signal prototype, not production. Follow project routing conventions. State the demo's file location explicitly (anti-pattern #13 — no unsolicited or unannounced files).
 2. **One command to run.** Use the project's existing task runner. *(anti-pattern #29 — run command is the success contract.)*
 3. **No persistence by default.** In-memory state. If persistence IS the contested point, use a scratch store with a clear "PROTOTYPE" name.
-4. **Minimal — cover only the contested surface.** Skip the polish: no tests, no error handling beyond runnability, no abstractions. Anything uncontested inside the demo is scope creep. *(Prototype-scoped; the opposite of `/tdd` discipline — don't let it leak.)*
+4. **Minimal — cover only the contested surface.** Skip the polish: no tests, no error handling beyond runnability, no abstractions. Anything uncontested inside the demo is scope creep. *(Prototype-scoped; the opposite of production discipline — don't let it leak.)*
 5. **Surface the evidence.** State panel (LOGIC), variant switch (UI), numbers with environment (BENCH), concern matrix (SPIKE) — after every action, show what changed or what was measured.
 6. **Adjudicate, then dispose.** Capture verdict + evidence + rationale; delete the shell or absorb the validated core into real code. Only when the verdict is contested or the losing samples have archive value: commit the demo to a throwaway branch off main and leave a pointer at the verdict record. Don't leave it rotting on main.
 
@@ -91,7 +91,7 @@ See [REFERENCE.md](REFERENCE.md) for the full LOGIC / UI / BENCH / SPIKE process
 | Demo includes uncontested parts (full feature, walking skeleton) | Phase 2 / Rule 4: minimal = only the contested surface; everything else is scope creep |
 | Verdict recorded as a selection; what was eliminated and why went unrecorded | Phase 4: elimination is half the value of the run — record it with the same care |
 | Benchmark reported without environment (machine, versions, data size, rounds) | BENCH: numbers without environment are not reproducible — they aren't evidence |
-| Spike grew into a real implementation (tests, abstractions, polish) | SPIKE: the knowledge is the product, not the code; the production rewrite goes through `/tdd` |
+| Spike grew into a real implementation (tests, abstractions, polish) | SPIKE: the knowledge is the product, not the code; the production rewrite goes through `/implement` |
 | Divergence never written down before coding | Step 1: make the divergence explicit and checkable |
 | Logic module references `console.log`/prompts/escape codes | LOGIC: keep the logic in a pure portable module; the shell is thin — nothing flows back |
 | Variants differ only in colour or copy | UI: that's a tweak, not a divergence. Real variants disagree about structure |

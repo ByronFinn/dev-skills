@@ -154,18 +154,18 @@ If correct seam exists:
 4. See it pass
 5. Run Phase 1 feedback loop on original (non-minimal) scenario
 
-**Regression test vs `/tdd` Acceptance Criterion Cycle:**
+**Regression test vs `/implement` test-first seam:**
 
-The regression test in `/debug` is a **targeted verification** — a single test that proves the specific bug is fixed (fails on old code, passes on fix). It is deliberately simpler than the TDD cycle:
+The regression test in `/debug` is a **targeted verification** — a single test that proves the specific bug is fixed (fails on old code, passes on fix). It is deliberately simpler than implementing new behavior test-first:
 
-| Aspect | Debug regression test | TDD Acceptance Criterion Cycle |
+| Aspect | Debug regression test | `/implement` test-first seam |
 |--------|----------------------|-------------------------------|
-| Scope | One bug, one test | One acceptance criterion, multiple scenarios |
-| Scenario design | Not needed — bug already defines the scenario | Mandatory — scenario table + Scenario Review Gate |
-| Human review gates | None | Two gates (Scenario Review + Test Code Review) |
-| Sub-agent structure | Single agent | Test Sub-Agent + Develop Sub-Agent |
+| Scope | One bug, one test | One acceptance criterion or seam, as many scenarios as needed |
+| Scenario design | Not needed — the bug already defines the scenario | Derived from acceptance criteria |
+| Refactor-safe pass | None — minimal fix only | Structure-only cleanup while GREEN |
+| Commit | Part of the debug fix | Per-seam commit |
 
-Do not apply the Acceptance Criterion Cycle structure during `/debug`. If the fix grows beyond a targeted regression test (e.g., the fix requires new features or changes acceptance criteria), switch to `/tdd` — the user must explicitly request this switch.
+Do not apply the per-seam `/implement` structure during `/debug`. If the fix grows beyond a targeted regression test (e.g., the fix requires new features or changes acceptance criteria), switch to `/implement` — the user must explicitly request this switch.
 
 ### Phase 6 — Cleanup + Retrospective
 

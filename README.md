@@ -41,8 +41,7 @@ AI coding agents are powerful but inconsistent. They skip planning, forget domai
 |---|---|---|
 | **Think** before code | `/think` | Brainstorm and converge before writing anything |
 | **Challenge** before implement | `/grill` | Stress-test plans against domain model |
-| **Orchestrate** before coding | `/implement` | Sequence /tdd, typecheck, test, review, commit per seam |
-| **Test** before implement | `/tdd` | Red-green-refactor with independent perspectives |
+| **Orchestrate** before coding | `/implement` | Test-first per seam (red → green → refactor-safe), typecheck, commit, then review |
 | **Review** before merge | `/review` | Parallel three-perspective review |
 | **Root cause** before fix | `/debug` | Systematic debugging with reproducible feedback loops |
 | **Investigate** before commit | `/research` | Capture best practices durably from authoritative sources |
@@ -84,7 +83,7 @@ That's it. Each skill is triggered by a **slash command** and stops when done �
 
 ## 🧰 Skills Overview
 
-> **12 task skills** covering the full engineering lifecycle: planning → research → validation → breakdown → implementation → review → debugging → maintenance → writing.
+> **11 task skills** covering the full engineering lifecycle: planning → research → validation → breakdown → implementation → review → debugging → maintenance → writing.
 >
 > They ship with one extra unit: `rules/` — the shared cross-skill bundle (anti-patterns, entry protocol, sub-agent runtime, authoring discipline, engineering principles). It is **not a task skill** and is `disable-model-invocation`; it exists so the installer carries the shared rules along and the skills' cross-references keep resolving after installation.
 
@@ -96,8 +95,7 @@ That's it. Each skill is triggered by a **slash command** and stops when done �
 | **have-a-try** | `/have-a-try` | Design question → Answer (prototype → delete) | Build a throwaway prototype to answer one design question. LOGIC mode (terminal app) or UI mode (variant switcher). Delete when done. |
 | **grill** | `/grill` | PRD → Validated PRD + CONTEXT.md + ADRs | Read the PRD with "hostile eyes". Extract every open question, assumption, and vague term — resolve them one at a time until exhaustion. |
 | **story** | `/story` | PRD or description → Vertical-slice Issues | Break a plan into independently executable issues (tracer bullets through all layers). Publish in dependency order. |
-| **implement** | `/implement` | Issues / PRD → Implemented code + commits | Orchestrate /tdd at pre-agreed seams, implement non-TDD items directly, run typechecking and tests per item, dispatch /review, commit per seam. |
-| **tdd** | `/tdd` | Issue / PRD → GREEN code + tests | Sub-agent orchestrated TDD: Test Sub-Agent → Human Review Gates → Develop Sub-Agent. One acceptance criterion per cycle. |
+| **implement** | `/implement` | Issues / PRD → Implemented code + commits | Test-first per seam where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + tests per item, commit per seam, dispatch /review at the end. |
 | **review** | `/review` | Diff → Merged 3-perspective report | Parallel sub-agents: Test Review ∥ Code Review ∥ Impact Review. Merge with contradiction highlighting for human adjudication. |
 | **debug** | `/debug` | Error/crash/regression → Fix + regression test | 6-phase systematic loop: reproduce → hypothesize → instrument → fix → test → cleanup. Bisect and scope-scan modes. |
 | **improve-architecture** | `/improve-architecture` | Codebase + PRDs + ADRs → Architecture report | Scan for design debt, ADR compliance, and deepening opportunities. Blocking / High / Medium priorities with scope estimates. |
@@ -117,7 +115,7 @@ Skills compose into standard engineering workflows. Each skill **stops** after i
               /research (on INDEX miss)    /have-a-try (design doubt)
 ```
 
-`/implement` handles per-seam orchestration: delegates to `/tdd` where suitable, implements directly otherwise, runs typechecking and tests after each item, commits per seam, then dispatches `/review`.
+`/implement` handles per-seam execution: test-first where suitable, direct otherwise; runs typechecking and tests after each item, commits per seam, then dispatches `/review`.
 
 ### Common Sequences
 
@@ -140,12 +138,12 @@ Skills compose into standard engineering workflows. Each skill **stops** after i
 	  │  /think  │───▶│ /grill   │───▶│ /story   │───▶│/implement│───▶│ /review  │
 	  │  idea→PRD│    │  PRD→valid│   │  →Issues │   │  →orchest│   │  →merge   │
 	  └──────────┘    └──────────┘    └──────────┘    └────┬─────┘    └──────────┘
-	       │               ▲               │               │
-	       │               │               │               │
-	       │     ┌─────────┴─────────┐     │     ┌─────────┴─────────┐
-	       │     │ /research         │     │     │  /tdd (sub-proc   │
-	       │     │ (on INDEX miss)   │     │     │  of /implement)   │
-	       │     └───────────────────┘     │     └───────────────────┘
+	       │               ▲               │
+	       │               │               │
+	       │     ┌─────────┴─────────┐     │
+	       │     │ /research         │     │
+	       │     │ (on INDEX miss)   │     │
+	       │     └───────────────────┘     │
 	       │                               │
 	       │     ┌───────────────────┐     │
 	       └────▶│  /have-a-try      │     │
@@ -177,13 +175,12 @@ Route by your **work object** — what you have determines which skill to use:
 | 🔥 PRD/plan to challenge | `/grill` |
 | 📋 Plan to break into tickets | `/story` |
 | ⚙️ Issues / PRD to implement with orchestration | `/implement` |
-| ✅ Accepted issue to implement (single) | `/tdd` |
 | 🐛 Error, crash, regression | `/debug` |
 | 👀 Completed work / diff to review | `/review` |
 | 🏗️ Architecture health / design debt | `/improve-architecture` |
 | ✍️ Prose editing / polish / de-AI | `/write` |
 
-> **Full disambiguation rules** in [`skills/RESOLVER.md`](skills/RESOLVER.md) cover edge cases: Bug vs TDD, Grill vs Review, Think vs Research, and more.
+> **Full disambiguation rules** in [`skills/RESOLVER.md`](skills/RESOLVER.md) cover edge cases: Bug vs test-first, Grill vs Review, Think vs Research, and more.
 
 ---
 
@@ -203,9 +200,8 @@ The [Entry Protocol](skills/rules/entry-protocol.md) standardizes this bootstrap
 
 ### 🧠 Sub-Agent Orchestration
 
-TDD and Review skills use a **sub-agent pattern** — each sub-agent independently re-reads all shared context from disk before acting, with **no shared memory or cached understanding** ([ADR 0001](docs/adr/0001-sub-agent-orchestration-pattern.md)):
+The Review skill uses a **sub-agent pattern** — each sub-agent independently re-reads all shared context from disk before acting, with **no shared memory or cached understanding** ([ADR 0001](docs/adr/0001-sub-agent-orchestration-pattern.md)):
 
-- **TDD**: Test Sub-Agent (design scenarios → write tests) → Human Review Gates → Develop Sub-Agent (implement → refactor)
 - **Review**: Test Review ∥ Code Review ∥ Impact Review → merge with contradiction highlighting
 
 This is a **logical concept** implemented through instruction-level isolation in Markdown — no runtime scheduler needed.
@@ -231,7 +227,7 @@ Research records are **immutable** — once written, a record is frozen and capt
 
 **Format**: [`skills/think/PRD-FORMAT.md`](skills/think/PRD-FORMAT.md) · **Location**: `docs/prd/<feature>.md`
 
-The central artifact. Created by `/think` or `/story`, validated by `/grill`, implemented by `/tdd`, verified by `/review`. Contains goal, requirements, acceptance criteria, technical approach, and a **Traceability** section tracking every skill that touched it.
+The central artifact. Created by `/think` or `/story`, validated by `/grill`, implemented by `/implement`, verified by `/review`. Contains goal, requirements, acceptance criteria, technical approach, and a **Traceability** section tracking every skill that touched it.
 
 </details>
 
@@ -256,9 +252,7 @@ Records hard-to-reverse, surprising, real-trade-off decisions. Created sparingly
 <details>
 <summary><b>🚦 Human Review Gate</b></summary>
 
-**Format**: Full / Fast / Batch modes ([ADR 0003](docs/adr/0003-gate-modes-full-fast-batch.md)) · **Inside**: `/tdd` skill
-
-Blocking checkpoint where a human must approve before the next phase begins. **Full** mode (default): **Scenario Review Gate** (test design) → **Test Code Review Gate** (code quality + fidelity). **Fast** mode collapses to one gate. **Batch** mode groups 2-3 homogeneous criteria.
+Blocking checkpoint where a human must approve before the next phase begins. Used by `/review`'s authorization gate (approve the recommendation, or request changes) and wherever an action is destructive or outward-facing.
 
 </details>
 
@@ -284,40 +278,7 @@ Searchable entry point to the knowledge base. Two views: **By Stack** (records g
 
 ## 🏗️ Sub-Agent Architecture
 
-Two skills (TDD and Review) use an advanced **sub-agent orchestration pattern**. Each sub-agent is an independent execution phase that re-reads all shared context from disk, with no memory or state shared between them.
-
-### TDD Flow
-
-```
- ┌───────────── Acceptance Criterion Cycle (one per criterion) ─────────────┐
- │                                                                           │
- │  ┌──────────────┐     ┌──────────────┐     ┌──────────────┐              │
- │  │ Test Sub-    │────▶│ Scenario     │────▶│ Test Sub-    │              │
- │  │ Agent        │     │ Review Gate  │     │ Agent        │              │
- │  │ (design      │     │ (Human       │     │ (write test  │──────┐       │
- │  │  scenarios)  │     │  approves)   │     │  code: RED)  │      │       │
- │  └──────────────┘     └──────────────┘     └──────────────┘      │       │
- │                                                                    │       │
- │  ┌──────────────┐     ┌──────────────┐                            │       │
- │  │ Develop Sub- │◀────│ Test Code    │◀───────────────────────────┘       │
- │  │ Agent        │     │ Review Gate  │                                    │
- │  │ (implement:  │     │ (Human       │                                    │
- │  │  GREEN)      │     │  approves)   │                                    │
- │  └──────────────┘     └──────────────┘                                    │
- │                                                                           │
- └───────────────────────────────────────────────────────────────────────────┘
-                                    │
-                                    ▼
-                       ┌──────────────────────┐
-                       │  Unified Refactor     │
-                       │  (all cycles done)    │
-                       └──────────────────────┘
-```
-
-**Gate Modes** ([ADR 0003](docs/adr/0003-gate-modes-full-fast-batch.md)):
-- **Full** (default): 2 gates per criterion — Scenario + Test Code
-- **Fast**: 1 gate (scenarios inline with code review)
-- **Batch**: 1 gate per 2-3 homogeneous criteria
+The Review skill uses an advanced **sub-agent orchestration pattern**. Each sub-agent is an independent execution phase that re-reads all shared context from disk, with no memory or state shared between them.
 
 ### Review Flow
 
@@ -394,7 +355,6 @@ dev-skills/
 	│   ├── grill/                     # Plan validation skill
 	│   ├── story/                     # Plan-to-issues skill
 	│   ├── implement/                 # Workflow orchestration skill
-	│   ├── tdd/                       # TDD implementation skill
 	│   ├── review/                    # Code review skill
 │   ├── debug/                     # Debugging skill
 │   ├── improve-architecture/      # Architecture improvement

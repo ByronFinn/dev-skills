@@ -255,17 +255,17 @@ def check_rules_bundle() -> None:
     check("every rules/ file is listed in the manifest", not unindexed, "unlisted: " + ", ".join(unindexed))
 
 
-def check_tdd_phase_pointer() -> None:
-    print("tdd: the Refactor phase reads the Phase field instead of a copied list")
-    tdd = (ROOT / "skills/tdd/REFERENCE.md").read_text(encoding="utf-8")
+def check_refactor_phase_pointer() -> None:
+    print("implement: the post-green refactor pass reads the Phase field instead of a copied list")
+    impl = (ROOT / "skills/implement/REFERENCE.md").read_text(encoding="utf-8")
     check(
         "refactor scope points at the catalog's Phase field",
-        'Phase is `refactor-safe`' in tdd,
-        "tdd/REFERENCE.md no longer tells the agent where the refactor-safe set is defined",
+        'Phase is `refactor-safe`' in impl,
+        "implement/REFERENCE.md no longer tells the agent where the refactor-safe set is defined",
     )
-    hand_list = re.search(r"refactor-safe subset is\b", tdd)
+    hand_list = re.search(r"refactor-safe subset is\b", impl)
     check(
-        "no hand-copied principle list in tdd",
+        "no hand-copied principle list in implement",
         not hand_list,
         "a hand-copied list drifts from the catalog's Phase fields; link instead",
     )
@@ -282,7 +282,7 @@ def main() -> int:
         check_scan_tags,
         check_shipped_links,
         check_rules_bundle,
-        check_tdd_phase_pointer,
+        check_refactor_phase_pointer,
     ):
         check_fn()
     print()

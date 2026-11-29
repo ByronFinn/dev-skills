@@ -60,7 +60,7 @@ For each signal, a concrete heuristic is provided to make detection objective. T
 | **Fail Fast** | **Deferred validation / swallowed errors** | Validation far from the boundary; errors caught and dropped | Catch/except that neither rethrows, logs, nor handles; boundary accepting input without validation |
 | **OCP** | **Repeated type dispatch** | Same type switch extended repeatedly | Same `switch`/if-else on a type modified to add a variant in ≥3 separate commits |
 
-The two `— (deep module)` rows are described in [tdd/REFERENCE.md](../tdd/REFERENCE.md) §Deep Modules Principle (the definition's single source).
+The two `— (deep module)` rows use Ousterhout's deep/shallow module criterion (see §Deep Module Examples below): a deep module hides substantial complexity behind a small, simple interface; a shallow module's interface is nearly as complex as its implementation.
 
 **These thresholds are guidelines, not hard cutoffs.** Use judgment — a 55-line function doing one clear thing is fine; a 40-line function juggling three responsibilities is not. The heuristic identifies *candidates*; human judgment confirms.
 
@@ -220,7 +220,7 @@ fetch('/api/products').then(/* ... */);
 
 ## Deep Module Examples
 
-> The deep/shallow module concept originates in *A Philosophy of Software Design*; the refactor-phase definition lives in `tdd/REFERENCE.md` §Deep Modules Principle. Below are scan-phase examples for spotting shallow modules during architecture review.
+> The deep/shallow module concept originates in *A Philosophy of Software Design* — and it is the definition's single home for this repo: deep modules hide substantial complexity behind small interfaces; shallow modules expose complexity roughly equal to what they hide (pass-throughs, leaky option bags). Below are scan-phase examples for spotting shallow modules during architecture review.
 
 **Shallow (not worth having):**
 ```javascript

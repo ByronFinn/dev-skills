@@ -42,7 +42,7 @@ Draft → Grilled → Sliced → In Progress → Done
 | **Draft** | PRD 文件创建，`Open Questions` 尚未全部解决 | `/think` |
 | **Grilled** | 所有 Open Questions 已解决，Assumptions 已验证，Exhaustiveness Gate 通过 | `/grill` |
 | **Sliced** | PRD 已拆分为 Issues，Traceability 的 `Sliced into` 列表已填充 | `/story` |
-| **In Progress** | 至少一个 Child Issue 开始实现 | `/tdd` 首次执行 |
+| **In Progress** | 至少一个 Child Issue 开始实现 | `/implement` 首次提交 |
 | **Done** | 所有 Child Issues（`Sliced into` 列表）关闭，所有 Acceptance Criteria 满足，代码已合并 | `/review` 或人工 |
 | **Deprecated** | PRD 被放弃或替代（从任意前置状态可达） | 人工标记 |
 
@@ -158,7 +158,7 @@ Draft → Grilled → Sliced → In Progress → Done
   - #<issue-1> — [PRD-NNNN] <slice title> (AFK) — Done
   - #<issue-2> — [PRD-NNNN] <slice title> (HITL, blocked by #<issue-1>) — In Progress
   - #<issue-3> — [PRD-NNNN] <slice title> (AFK)
-- **Implemented by**: `/tdd` (Issue reference)
+- **Implemented by**: `/implement` (Issue reference)
 - **Debugged by**: `/debug` (if bug fix touched this feature) — <bug summary + root cause>
 - **Arch reviewed by**: `/improve-architecture` (if architecture review performed) — <finding summary>
 - **Reviewed by**: `/review` (PR reference)

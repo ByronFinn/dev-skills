@@ -65,9 +65,9 @@ Also set `Last updated` to today's date.
 
 ## Step 3: Implement Each Seam
 
-### 3a. TDD Suitability Assessment
+### 3a. Testability Assessment
 
-For each work item, evaluate all criteria. If **all** are true, the item is TDD-suitable:
+For each work item, evaluate all criteria. If **all** are true, the item is test-first suitable:
 
 - [ ] Acceptance criteria are clearly defined (testable, unambiguous)
 - [ ] Behavior can be tested through public interfaces (API, component props, function signature)
@@ -75,37 +75,41 @@ For each work item, evaluate all criteria. If **all** are true, the item is TDD-
 - [ ] The expected behavior is deterministic (same input → same output)
 - [ ] The implementation does not primarily consist of configuration, data migration, or UI layout
 
-If TDD-suitable → proceed to 3b. If not → proceed to 3c.
+If test-first suitable → proceed to 3b. If not → proceed to 3c. Both paths converge at 3d.
 
-### 3b. Run /tdd on This Item
+### 3b. Test-First Implementation (RED → GREEN)
 
-Follow the full `/tdd` process for this issue/seam:
+Write the failing test before the implementation. One behavior per test, through public interfaces:
 
-1. Read the `/tdd` skill's SKILL.md and REFERENCE.md (sibling directory `../tdd/` in the installed skills tree) for the detailed process
-2. Execute all of `/tdd`'s steps: Plan → Acceptance Criterion Cycles (per criterion: Test Sub-Agent scenarios → Scenario Review Gate → Test Sub-Agent test code → Test Code Review Gate → Develop Sub-Agent implementation) → Refactor → Output
-3. Let `/tdd` handle its own test writing, implementation, and refactoring
-4. **Do not** run `/tdd`'s "Next: Run /review" step — the implement workflow handles review at Step 5
-5. When `/tdd` outputs its completion summary, resume implement workflow
+1. **Write the failing test** — derive it from the acceptance criteria (issue body or PRD). Run it: RED. A test that passes immediately tests nothing new — fix the test, not the code.
+2. **Implement minimally** — the smallest change that turns the test GREEN. No speculative generality.
+3. **Run the item's tests** — new and neighboring tests all GREEN.
 
-**If `/tdd` is cancelled mid-cycle** (user interrupts):
-- Check which criteria completed (GREEN) vs not
-- For completed criteria, proceed to typechecking (3d)
-- For incomplete criteria, either resume `/tdd` or implement directly per 3c
+Test behavior through public interfaces, not internals — tests should survive refactors. Test real integrations where feasible; mocks stub out the behavior being verified.
 
 ### 3c. Direct Implementation (with Tests)
 
-When an item is not TDD-suitable:
+When an item is not test-first suitable:
 
 1. **Understand the behavior** — read the issue body or PRD acceptance criteria
-2. **Write tests first if possible** — even outside formal TDD, write tests that verify the behavior
-3. **Implement** — write the minimal code to satisfy the tests
-4. **Run tests** — ensure all tests pass (both new and existing)
+2. **Write tests alongside the code** — verify the behavior as it is built; do not defer all tests to the end
+3. **Run tests** — ensure all tests pass (both new and existing)
 
-**Apply engineering principles design-time** — unlike the `/tdd` path, direct implementation has no Refactor phase behind it to catch structural problems later. Consult [../rules/engineering-principles.md](../rules/engineering-principles.md) while writing; its Consumer & Ownership Map lists this path against every principle, in design-time terms. Read each entry's *When NOT to apply* before restructuring anything — the counter-indications are what keep this from becoming speculative abstraction.
+**Apply engineering principles design-time.** Consult [../rules/engineering-principles.md](../rules/engineering-principles.md) while writing; its Consumer & Ownership Map lists this path against every principle, in design-time terms. Read each entry's *When NOT to apply* before restructuring anything — the counter-indications are what keep this from becoming speculative abstraction.
 
-### 3d. Typechecking
+### 3d. Refactor-Safe Pass
 
-After each item is implemented (via `/tdd` or direct):
+While the item is GREEN and before committing, do a structure-only cleanup pass:
+
+1. Read the catalog's Phase field — every entry whose Phase is `refactor-safe` is in scope (structure changes; behavior and public surface do not).
+2. Apply those entries where the new code warrants it: extract duplication, deepen modules, simplify nesting.
+3. Re-run the item's tests after each refactor step — they must stay GREEN. If a change alters behavior, it is not a refactor: revert it and route it to `/improve-architecture`.
+
+Skip the pass when nothing warrants restructuring — no ceremony for its own sake.
+
+### 3e. Typechecking
+
+After the refactor-safe pass:
 
 1. Detect the project's typechecker from existing config files:
    - `tsconfig.json` → `tsc --noEmit`
@@ -118,7 +122,7 @@ After each item is implemented (via `/tdd` or direct):
 
 If no typechecker is detected, skip silently and note the absence in the output.
 
-### 3e. Testing
+### 3f. Testing
 
 After typechecking passes:
 
@@ -130,14 +134,14 @@ After typechecking passes:
 
 **Verify the artifact, not just the source** (anti-pattern #17) — ensure the test runner actually executed and reported results. Paste the output as evidence (anti-pattern #6 — claim without evidence).
 
-### 3f. Committing
+### 3g. Committing
 
 Commit with a descriptive message:
 
 ```
 [PRD-NNNN] <seam title> — <summary>
 
-Implemented <what> via <tdd | direct>.
+Implemented <what> via <test-first | direct>.
 <additional context if needed>
 ```
 
@@ -150,7 +154,7 @@ Implemented <what> via <tdd | direct>.
 ```
 [PRD-0003] User subscription data model — schema + CRUD API
 
-Implemented subscription schema, repository, and CRUD API via /tdd.
+Implemented subscription schema, repository, and CRUD API test-first.
 Closes #42
 ```
 
@@ -170,7 +174,7 @@ After each item is committed, update the PRD's `## Sliced into` list. Change the
 - #<issue-1> — [PRD-NNNN] <slice title> (AFK) — Done
 ```
 
-If `/tdd` already set the issue to `— In Progress`, update it to `— Done`.
+If the issue is already `— In Progress`, update it to `— Done`.
 
 ## Step 4: Full Test Suite
 
@@ -206,14 +210,13 @@ Produce the output template from SKILL.md, filling in:
 
 ## Recovery Procedures
 
-### /tdd Cancelled Mid-Cycle
+### Item Interrupted Mid-Implementation
 
-If the user interrupts `/tdd` (e.g., "stop", "skip this one", "this is taking too long"):
+If the user interrupts an item mid-implementation (e.g., "stop", "skip this one", "this is taking too long"):
 
-1. Check which acceptance criteria within `/tdd` completed (GREEN)
-2. For GREEN criteria: record them, proceed to typechecking (3d)
-3. For incomplete criteria: assess whether to implement directly (3c) or skip
-4. Ask one question with a recommendation: "Item <X> was not completed by /tdd. Resume /tdd, or implement directly (3c)? (Recommended: implement directly — the cycle was already interrupted)" — skip only if the user says so
+1. Re-read the working tree from disk — check what actually exists (tests written, code present, tests GREEN?)
+2. For GREEN items: record them, proceed to the next item
+3. For incomplete items: either resume from the failing step or skip — ask one question with a recommendation, skip only if the user says so
 
 ### Test Suite Regression
 

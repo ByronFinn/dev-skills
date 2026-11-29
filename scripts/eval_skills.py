@@ -41,7 +41,7 @@ USER_INVOKED = {"implement", "rules"}
 # Interviewing skills — the one-by-one adaptive pacing contract applies.
 INTERVIEW_SKILLS = {"think", "grill"}
 # Sub-agent orchestrated skills — REFERENCE.md must carry per-sub-agent chapters.
-SUBAGENT_SKILLS = {"tdd", "review"}
+SUBAGENT_SKILLS = {"review"}
 EXEMPT_OUTCOME_CONTRACT = {"rules"}  # not a task skill; manifest is the contract
 
 ALLOWED_FRONTMATTER = {"name", "description", "disable-model-invocation"}
@@ -284,7 +284,7 @@ TRACE_PAIRS = [
     ("Grilled by", {"grill"}, {"entry-protocol.md", "story", "implement", "review"}),
     ("Prototyped by", {"have-a-try"}, {"think", "grill", "story", "implement"}),
 ]
-SKILL_NAMES = ["think", "grill", "story", "implement", "tdd", "review", "debug", "research",
+SKILL_NAMES = ["think", "grill", "story", "implement", "review", "debug", "research",
                "have-a-try", "improve-architecture", "write", "setup-project", "rules"]
 
 
@@ -307,7 +307,7 @@ def check_workflow(skills: dict[str, dict]) -> None:
     # W3 every slash-command reference points at a real skill
     for f in sorted(SKILLS.rglob("*.md")):
         text = f.read_text(encoding="utf-8")
-        for m in re.finditer(r"/(think|grill|story|implement|tdd|review|debug|research|have-a-try|improve-architecture|write|setup-project)\b", text):
+        for m in re.finditer(r"/(think|grill|story|implement|review|debug|research|have-a-try|improve-architecture|write|setup-project)\b", text):
             pass  # all names in this alternation exist as dirs; renamed skills break W4 below instead
     for name in SKILL_NAMES:
         rec("W", "W4", name, "hard", name in (ROOT / "skills/RESOLVER.md").read_text(encoding="utf-8"),

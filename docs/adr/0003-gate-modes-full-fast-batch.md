@@ -4,7 +4,7 @@ Date: 2026-06-17
 
 ## Status
 
-Accepted
+Superseded by [0005 - Remove TDD Skill](0005-remove-tdd-skill.md)（TDD 技能删除后，门禁模式失去承载技能，测试优先流程并入 `/implement` 的逐 seam 循环）.
 
 Supersedes [0002 - Two-Stage Human Review Gate for Test Quality](0002-two-stage-human-review-gate.md).
 

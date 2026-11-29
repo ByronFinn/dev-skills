@@ -14,7 +14,7 @@ Break plan into independently actionable issues using vertical slices (tracer bu
 - **Outcome**: Set of Issues, each executable independently, covering the full plan
 - **Done when**: All issues created with dependencies mapped; PRD created or updated with child issues
 - **Evidence**: Created Issues with proper acceptance criteria, PRD (created or updated) with child issue links
-- **Output**: Issue count list, PRD created/updated, next step to `/implement` (for automated orchestration) or `/tdd` (for per-issue TDD)
+- **Output**: Issue count list, PRD created/updated, next step to `/implement`
 
 ## Prerequisites
 
@@ -85,7 +85,7 @@ Created issues:
 Updated files:
 - docs/prd/PRD-NNNN-<title>.md — child issues updated (Status → Sliced)
 
-Next: Run `/implement` to orchestrate implementation across all issues, or `/tdd` to implement a single issue.
+Next: Run `/implement` — it implements one issue or many, test-first where suitable.
 ```
 
 ## Example

@@ -10,7 +10,7 @@ Route by the user's **artifact/object of work** before routing by workflow phase
 
 Priority when multiple skills could match:
 
-1. **Explicit skill name or slash command** — user says `/debug`, `use tdd`, etc.
+1. **Explicit skill name or slash command** — user says `/debug`, `/implement`, etc.
 2. **Work object / artifact** — error log, diff, PRD, issue, rough idea, architecture scan.
 3. **Most specific intent** — choose the skill whose outcome contract best matches the requested result.
 4. **Workflow phase** — only as final fallback.
@@ -28,8 +28,7 @@ Priority when multiple skills could match:
 | Any other divergence running code can settle (→ CUSTOM) | `have-a-try` | Synthesized minimal experiment per the four-question rules in its REFERENCE. |
 | Existing PRD/plan/terminology/domain model/ADR questions, “challenge this plan”, “is this design sound?” | `grill` | Stress-test plan against domain language and decision records. |
 | Completed PRD or clear feature description needing tickets, issue breakdown, implementation tasks, vertical slices | `story` | Convert plan into executable Issues. Accepts PRD or direct description. |
-| Issues or PRD ready for implementation, "implement this", orchestrate /tdd at seams / 实现 / 编码实现 / 开发 / 开始写代码 | `implement` | Orchestrate /tdd at pre-agreed seams, implement non-TDD items directly, typecheck + test per item, dispatch /review, commit per seam. |
-| Accepted issue, known behavior to implement, explicit TDD/red-green-refactor request | `tdd` | Sub-agent orchestration: Test Sub-Agent → Human Review Gates → Develop Sub-Agent. One acceptance criterion per cycle. |
+| Issues or PRD ready for implementation, "implement this", test-first implementation request / 实现 / 编码实现 / 开发 / 开始写代码 | `implement` | Test-first per seam where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + test per item, dispatch /review, commit per seam. |
 | Error, crash, failing test, regression, anomalous behavior, “used to work” | `debug` | Unknown root cause must be diagnosed before fixing. |
 | Diff, staged/unstaged changes, completed work, merge readiness, release readiness | `review` | Parallel three-perspective sub-agent review: Test Review ∥ Code Review ∥ Impact Review. |
 | Periodic health check, design debt scan, architecture review, proactive cleanup candidates | `improve-architecture` | Produce architecture improvement report and deepening opportunities. |
@@ -43,7 +42,7 @@ Phase view of the same routing. Trigger words live in each skill's `description`
 |---|---|
 | Project setup (first time) | `setup-project` |
 | New feature (pre-build) | `think` → `research` / `have-a-try` (evidence gathering) → `grill` |
-| Build | `implement` → `tdd` (driven at seams) · `story` output feeds both |
+| Build | `implement` · `story` output feeds it |
 | Completion (post-build) | `review` |
 | Bug fix (diagnostic) | `debug` → `review` (optional) |
 | Architecture health (maintenance) | `improve-architecture` |
@@ -51,7 +50,7 @@ Phase view of the same routing. Trigger words live in each skill's `description`
 
 ## Common Sequences
 
-Skills don't auto-chain by default: each skill stops and waits for the user to trigger the next step. One exception — an **orchestrator skill may internally drive a model-invoked sub-skill as part of its own documented process** (`/implement` calls the Skill tool with "tdd" per seam; tdd's gates still apply). Cross-skill handoffs at completion (e.g. implement suggesting `/review`) always stop for the user.
+Skills don't auto-chain by default: each skill stops and waits for the user to trigger the next step. Cross-skill handoffs at completion (e.g. implement suggesting `/review`) always stop for the user.
 
 **Project setup (first time):**
 ```
@@ -62,10 +61,10 @@ Skills don't auto-chain by default: each skill stops and waits for the user to t
 ```
 /think → user approves → /grill → /story → /implement → /review → merge/release
 ```
-`/implement` handles per-seam orchestration: delegates to `/tdd` where suitable, implements directly otherwise, runs typechecking and tests after each item, commits per seam, then dispatches `/review` at the end.
+`/implement` handles per-seam execution: test-first where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + tests after each item, commit per seam, then `/review` at the end.
 
 ```
-/implement → per-seam [/tdd|direct → typecheck → test → commit] → full test suite → /review
+/implement → per-seam [test-first|direct → refactor-safe pass → typecheck → test → commit] → full test suite → /review
 ```
 
 `/think` Step 5 queries `docs/research/INDEX.md` first; on a hit it reuses the TL;DR, on a miss it may suggest `/research` to persist a durable record before committing to an approach.
@@ -80,7 +79,7 @@ Skills don't auto-chain by default: each skill stops and waits for the user to t
 ```
 /story → /implement → /review → merge/release
 ```
-The `/tdd → /review` path remains available for single-issue manual TDD.
+Single-issue work skips `/story` — `/implement` takes one item or many.
 
 **New feature with a divergence worth settling by experiment:**
 ```
@@ -100,38 +99,31 @@ It writes disposable code; the verdict (selection or elimination) plus evidence 
 /debug → root cause known → fix/regression test → /review (optional)
 ```
 
-**Test-first implementation workflow:**
-```
-/tdd → /review
-```
-Direct single-issue TDD without the `/implement` orchestration layer.
-
 **Periodic maintenance:**
 ```
 /improve-architecture → review report → /grill (if terminology/ADR decisions) → /story (if approved improvements) → /implement (optional)
 ```
 
-**Note on sub-agent orchestration:** `/tdd` now internally runs Acceptance Criterion Cycles — a 5-step loop per criterion (Test Sub-Agent designs scenarios → Scenario Review Gate → Test Sub-Agent writes tests (RED) → Code Review Gate → Develop Sub-Agent implements (GREEN)), followed by a unified Refactor phase after all cycles. `/review` now internally dispatches three parallel sub-agents (Test Review, Code Review, Impact Review), each independently re-reading all shared context, then merges their reports for human adjudication.
+**Note on sub-agent orchestration:** `/review` internally dispatches three parallel sub-agents (Test Review, Code Review, Impact Review), each independently re-reading all shared context, then merges their reports for human adjudication.
 
 ## Disambiguation
 
-**"实现 / implement" conflict (`implement` vs `tdd` vs `story`):**
-- User has multiple issues/seams from `/story`, wants end-to-end orchestration (typecheck, test, commit, review) → `/implement`.
-- User has one well-defined acceptance criterion and wants focused TDD (red-green-refactor with human review gates) → `/tdd`.
+**"实现 / implement" conflict (`implement` vs `story`):**
+- User has multiple issues/seams from `/story`, wants end-to-end execution (typecheck, test, commit, review) → `/implement`.
+- User has one well-defined criterion and wants it implemented test-first → `/implement` (its per-seam loop is test-first where suitable).
 - User has an idea that still needs breaking into tickets → `/story`.
-- Rule of thumb: `/story` splits the work, `/implement` orchestrates the execution, `/tdd` executes a single unit. If you have tickets, use `/implement`; if you have one ticket, use `/tdd`.
+- Rule of thumb: `/story` splits the work, `/implement` executes it — one item or many.
 
-**Bug/test failure conflict (`debug` vs `tdd`):**
+**Bug/test failure conflict (`debug` vs `implement`):**
 - Root cause unknown, failing test unexplained, regression, crash, or anomaly → `/debug`.
-- Root cause known and user wants test-first implementation of accepted behavior → `/tdd`.
-- During `/debug`, Phase 5 may use TDD discipline locally; do not switch the main skill unless user asks.
-- Note: `/tdd` now uses sub-agent orchestration (Test Sub-Agent → Human Review Gates → Develop Sub-Agent per acceptance criterion). If the user only wants a quick fix without the full cycle structure, `/debug` is more appropriate.
+- Root cause known (or never existed) and the user wants new behavior implemented test-first → `/implement`.
+- During `/debug`, the fix phase may write a targeted regression test; do not switch to `/implement` unless the fix grows new features or changes acceptance criteria.
 
-**"验证一下 / try it" conflict (`have-a-try` vs `think` vs `tdd`):**
+**"验证一下 / try it" conflict (`have-a-try` vs `think` vs `implement`):**
 - Vague idea, multiple paths, not sure *what* to build → `/think` (pure conversation, no code, produces a PRD).
 - A divergence — conflicting options or a contested claim — that's cheaper to settle by *running* code than by reasoning (state machine edge, what a page looks like, which option is faster, whether an option survives a concern) → `/have-a-try` (minimal demo on the contested point; LOGIC probe / UI variants / BENCH / SPIKE / synthesized — selects or eliminates).
-- Accepted behavior with known requirements, want a proper test-first implementation → `/tdd` (red-green-refactor with human review gates — the opposite of "skip the polish").
-- Rule of thumb: `/think` doesn't write code; `/have-a-try` writes disposable code; `/tdd` writes production code with tests. If the user says "试一下" but the divergence can't even be named yet, suggest `/think` first.
+- Accepted behavior with known requirements, want a proper test-first implementation → `/implement` (production code, tests, per-seam commits).
+- Rule of thumb: `/think` doesn't write code; `/have-a-try` writes disposable code; `/implement` writes production code with tests. If the user says "试一下" but the divergence can't even be named yet, suggest `/think` first.
 
 **“审查” conflict (`grill` vs `review`):**
 - PRD, plan, approach, terminology, domain model, ADR, “方案是否合理” → `/grill`.
@@ -161,7 +153,7 @@ Direct single-issue TDD without the `/implement` orchestration layer.
 
 **“继续优化” special cases:**
 - + error/regression → `/debug`.
-- + accepted implementation issue → `/tdd`.
+- + accepted implementation issue → `/implement`.
 - + broad architecture/code health → `/improve-architecture`.
 
 ## Skill Inventory
@@ -178,7 +170,6 @@ Format files and update targets per skill. (Role and routing: see "Route by Work
 | `grill` | CONTEXT-FORMAT.md<br>ADR-FORMAT.md | PRD + CONTEXT.md + ADRs + parent issue synced (if created by /think) |
 | `story` | STORY-FORMAT.md | PRD (created or updated) + child issues + issues if confirmed |
 | `implement` | — | Code + commits + PRD and issue status updates |
-| `tdd` | — | Code + tests (via Acceptance Criterion Cycles) |
 | `review` | — | Merged report + local docs + remote updates only when explicitly authorized |
 | `debug` | — | Root cause report + code fix |
 | `improve-architecture` | — | Architecture report + PRD `Arch reviewed by` field (when findings link to a PRD) |
@@ -198,8 +189,7 @@ Each skill may depend on files or configuration produced by earlier skills. Miss
 | `have-a-try` | `domain.md` | A divergence — conflicting options or a contested claim, settleable by running code | `CONTEXT.md`, `docs/adr/`, PRD | — | — |
 | `grill` | `domain.md` | PRD (`docs/prd/PRD-NNNN-<title>.md`) | `CONTEXT.md`, `docs/adr/` | CONTEXT-FORMAT.md, ADR-FORMAT.md | Creates `CONTEXT.md` and ADRs lazily |
 | `story` | `domain.md`, `repo-map.md`, `issue-tracker.md`, `triage-labels.md` | — | `CONTEXT.md`, PRD | STORY-FORMAT.md (Issue body), minimal PRD | Creates minimal PRD if none exists |
-| `implement` | `domain.md`, `repo-map.md`, `issue-tracker.md` | Issues from `/story` or PRD with Acceptance Criteria | `CONTEXT.md`, ADRs, `docs/research/INDEX.md`, `triage-labels.md` | Issues from `/story`; expects `/tdd` output | PRD Status update (→ `In Progress`), issue status update (→ `Done`), commits |
-| `tdd` | `domain.md`, `repo-map.md` | — | `issue-tracker.md`, PRD, `CONTEXT.md`, ADRs | Issue body = STORY-FORMAT.md | — |
+| `implement` | `domain.md`, `repo-map.md`, `issue-tracker.md` | Issues from `/story` or PRD with Acceptance Criteria | `CONTEXT.md`, ADRs, `docs/research/INDEX.md`, `triage-labels.md` | Issues from `/story`; per-seam test-first commits | PRD Status update (→ `In Progress`), issue status update (→ `Done`), commits |
 | `review` | `domain.md`, `repo-map.md` | Code changes (staged or unstaged) | PRD, `CONTEXT.md`, ADRs, CI configs | Issue body = STORY-FORMAT.md | Updates local docs when verified |
 | `debug` | `domain.md`, `repo-map.md` | Reproducible error or symptom | `CONTEXT.md`, ADRs | — | — |
 | `improve-architecture` | `domain.md`, `repo-map.md` | — | `CONTEXT.md`, `docs/adr/`, `docs/prd/*.md`, `docs/audits/*.md` | — | — |
@@ -226,7 +216,7 @@ Cross-skill behavioral constraints live in `rules/anti-patterns.md`. Skills shou
 
 The shared bootstrap sequence lives in `rules/entry-protocol.md`. All skills reference this protocol instead of duplicating context-read instructions. It ensures skills work standalone (graceful degradation) and composable (reads prior skill outputs via Traceability chain).
 
-The shared engineering-principle catalog lives in `rules/engineering-principles.md` — the single definition of SOLID (SRP/OCP/LSP/ISP/DIP), DRY, KISS, YAGNI, LoD, composition over inheritance, explicit over implicit, fail fast, and immutability/purity, plus the gates that keep principle findings from becoming nitpicks (named consequence required; severity defaults to `minor`, and a principle tag never creates a blocker; scope stops at the diff) and the consumer/ownership map. Consuming skills: `review` (Code Review owns the diff-local principles, Impact Review owns DIP/OCP and cross-module coupling), `improve-architecture` (§3.2 owns the scan thresholds), `tdd` (Refactor phase, `refactor-safe` entries only), `implement` (direct implementation). Skills link to it and never restate definitions (#38).
+The shared engineering-principle catalog lives in `rules/engineering-principles.md` — the single definition of SOLID (SRP/OCP/LSP/ISP/DIP), DRY, KISS, YAGNI, LoD, composition over inheritance, explicit over implicit, fail fast, and immutability/purity, plus the gates that keep principle findings from becoming nitpicks (named consequence required; severity defaults to `minor`, and a principle tag never creates a blocker; scope stops at the diff) and the consumer/ownership map. Consuming skills: `review` (Code Review owns the diff-local principles, Impact Review owns DIP/OCP and cross-module coupling), `improve-architecture` (§3.2 owns the scan thresholds), `implement` (design-time plus the post-green `refactor-safe` pass). Skills link to it and never restate definitions (#38).
 
 Key anti-patterns for sub-agent skills:
 - **#30 Procedural front-loading** (anti-pattern #30) — every SKILL.md opens with its outcome contract before any procedure; workflow detail stays in REFERENCE.md
@@ -235,6 +225,6 @@ Key anti-patterns for sub-agent skills:
 
 ## Project Structure
 
-> **Note:** In `tdd/` and `review/`, REFERENCE.md contains sub-agent instruction chapters describing each sub-agent's responsibilities, checklists, and independence constraints.
+> **Note:** In `review/`, REFERENCE.md contains sub-agent instruction chapters describing each sub-agent's responsibilities, checklists, and independence constraints.
 
 The canonical directory tree lives in `AGENTS.md` (Repository Structure section) so it drifts in one place, not across files. See there for the authoritative layout. The routing table and disambiguation rules in this file are the **human-readable reference**; the runtime source of truth for routing is each skill's `description` field (see the header note above). `AGENTS.md` and `README.md` carry only a pointer plus headline summaries, not a verbatim copy.

@@ -18,7 +18,7 @@ Dispatches three independent review sub-agents in parallel — Test Review, Code
 
 ## Prerequisites
 
-- Code is complete (by `tdd`, `implement`, or manual)
+- Code is complete (by `implement`, or manual)
 - Reviewable changes exist — uncommitted (staged or unstaged) **or** already committed on the current branch (e.g., per-seam commits from `/implement`)
 
 ## Runtime Note

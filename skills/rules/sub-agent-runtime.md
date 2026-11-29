@@ -1,6 +1,6 @@
 # Sub-Agent Runtime Semantics
 
-Shared rule for all sub-agent orchestrated skills (`tdd`, `review`). Stated once here; skills link to it instead of restating (anti-pattern #38).
+Shared rule for all sub-agent orchestrated skills (`review`). Stated once here; skills link to it instead of restating (anti-pattern #38).
 
 ## The Rule
 

@@ -107,7 +107,7 @@ Updated files:
 - docs/agents/language.md — created
 - docs/agents/repo-map.md — created (multi-repo only)
 
-Skills now configured: think, research, have-a-try, grill, story, implement, tdd, review, debug, improve-architecture, write
+Skills now configured: think, research, have-a-try, grill, story, implement, review, debug, improve-architecture, write
 
 Next: Start using skills. Run /think to brainstorm a feature, /research for technical investigation, or /debug to investigate a bug.
 ```
