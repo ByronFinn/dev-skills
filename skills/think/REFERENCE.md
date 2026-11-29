@@ -214,7 +214,7 @@ Then update PRD:
 ## Step 7: Q&A Loop (CONVERGE)
 
 **Rules:**
-- Exactly one **decision** per message, with a recommended answer — never a batch, never a pre-computed question list, and never piggyback riders: no "顺便确认 / please also mention X" attached to the main ask. A rider is a second decision wearing the same message — split it into the next question (anti-patterns #3, #4)
+- Exactly one **decision** per message, with a recommended answer — a batch, a pre-computed question list, or a piggyback rider ("顺便确认…") are all the same violation (anti-patterns #3, #4): the rider becomes the next single question
 - The next question is derived from the user's last answer: it may open new branches, close others, or reshape the remaining choices. If you knew what question N+1 would be before hearing answer N, you are working a list, not a tree
 - Terminate on tree exhaustion: every blocking/preference node for the MVP resolved — not when a question list runs out
 - Use multiple choice for preference questions

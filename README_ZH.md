@@ -82,7 +82,7 @@ npx skills@latest add ByronFinn/dev-skills
 | **setup-project** | `/setup-project` | 仓库状态 → `docs/agents/` 配置 | 一次性初始化：议题追踪器、分诊标签、领域文档布局、仓库映射。项目结构变化后可重新运行。 |
 | **think** | `/think` | 模糊想法 → PRD (`docs/prd/`) | 发散构思 → 收敛为决策完备的方案。每次一个问题，附推荐答案。 |
 | **research** | `/research` | 技术栈×主题问题 → 不可变记录 + INDEX | 基于权威信源（官方文档、源码、规范）调研。持久化为版本化、不可变的记录，可在会话间复用。 |
-| **have-a-try** | `/have-a-try` | 设计问题 → 答案（原型→删除） | 构建一次性原型来回答一个设计问题。LOGIC 模式（终端应用）或 UI 模式（变体切换器）。完成后删除。 |
+| **have-a-try** | `/have-a-try` | 设计问题 → 答案（原型→删除） | 构建一次性原型来回答一个设计问题——逻辑探针、UI 变体、基准测试或关注点 SPIKE。完成后删除。 |
 | **grill** | `/grill` | PRD → 验证后的 PRD + CONTEXT.md + ADRs | 以"对抗性视角"审读 PRD，提取每一个未决问题、假设和模糊术语，逐一解决至穷尽。 |
 | **story** | `/story` | PRD 或描述 → 垂直切片 Issue | 将方案拆分为可独立执行的问题（贯穿所有层的 tracer bullet）。按依赖顺序发布。 |
 | **implement** | `/implement` | Issues / PRD → 已实现代码 + 提交 | 适合的 seam 测试优先（失败测试 → 最小实现 → refactor-safe 重构），其余直接实现；每项执行类型检查和测试，逐 seam 提交，最后调度 /review。 |

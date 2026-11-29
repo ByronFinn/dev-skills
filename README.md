@@ -92,7 +92,7 @@ That's it. Each skill is triggered by a **slash command** and stops when done �
 | **setup-project** | `/setup-project` | Repo state → `docs/agents/` config | One-time scaffold: issue tracker, triage labels, domain doc layout, repo map. Re-run when project structure changes. |
 | **think** | `/think` | Rough idea → PRD (`docs/prd/`) | Brainstorm → converge to a decision-complete plan. One question at a time with a recommended answer. |
 | **research** | `/research` | Stack×topic question → Immutable record + INDEX | Investigate against authoritative sources (official docs, source, spec). Persist as a versioned, immutable record re-usable across sessions. |
-| **have-a-try** | `/have-a-try` | Design question → Answer (prototype → delete) | Build a throwaway prototype to answer one design question. LOGIC mode (terminal app) or UI mode (variant switcher). Delete when done. |
+| **have-a-try** | `/have-a-try` | Design question → Answer (prototype → delete) | Build a throwaway prototype to answer one design question — logic probe, UI variants, benchmark, or concern-checking spike. Delete when done. |
 | **grill** | `/grill` | PRD → Validated PRD + CONTEXT.md + ADRs | Read the PRD with "hostile eyes". Extract every open question, assumption, and vague term — resolve them one at a time until exhaustion. |
 | **story** | `/story` | PRD or description → Vertical-slice Issues | Break a plan into independently executable issues (tracer bullets through all layers). Publish in dependency order. |
 | **implement** | `/implement` | Issues / PRD → Implemented code + commits | Test-first per seam where suitable (failing test → minimal implementation → refactor-safe pass), direct otherwise; typecheck + tests per item, commit per seam, dispatch /review at the end. |

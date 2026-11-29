@@ -75,12 +75,9 @@ A 2-3 line block at the top of a Research Record containing the **verdict + key 
 
 ### Authoritative Source
 
-A source whose authority derives from the technology's official maintainers, not from third-party commentary. **Tier 1 (required)**: official documentation, official source code, official specifications/standards. **Tier 2 (supplementary)**: official changelogs, RFCs, official repo issues/PR discussions. **Excluded**: personal blogs, tutorial sites, unofficial translations, AI-generated content, Stack Overflow answers (unless they link to an official source), community-maintained-but-not-official sites (e.g. cppreference, community-maintained periods of a project's docs), unaccepted RFC/proposal drafts, any comment by a non-maintainer. Every Research Record's `## Sources` field must list at least one Tier 1 source with a directly accessible URL.
+A source whose authority derives from the technology's official maintainers, not from third-party commentary. **Tier 1 (required)**: official documentation, official source code, official specifications/standards (ISO/W3C/ECMA-262 etc.). **Tier 2 (supplementary only, never sole evidence)**: official changelogs, Accepted/Merged RFCs or proposals (rejected/withdrawn/draft excluded), maintainer-authored official comments (pinned/labeled) in official repos. **Excluded**: personal blogs, tutorial sites, unofficial translations, AI-generated content, Stack Overflow answers (unless they link to an official source), community-maintained-but-not-official sites (e.g. cppreference), unaccepted RFC/proposal drafts, any comment by a non-maintainer.
 
-**Tier 1 (required, maintainer-authored)**: official documentation, official source code, official specifications/standards (ISO/W3C/ECMA-262 etc.).
-**Tier 2 (supplementary only, never sole evidence)**: official changelogs, Accepted/Merged RFCs or proposals (rejected/withdrawn/draft excluded), maintainer-authored official comments (pinned/labeled) in official repos.
-
-**Decision rule**: every verdict needs at least one Tier 1 source as primary evidence; Tier 2 only supplements, never solely supports a verdict.
+**Decision rule**: every verdict needs at least one Tier 1 source with a directly accessible URL as primary evidence; Tier 2 only supplements. The full per-record contract lives in [RESEARCH-FORMAT.md §Sources](skills/research/RESEARCH-FORMAT.md).
 
 **Related terms**: Research Record
 

@@ -13,19 +13,19 @@
 - ~~C4: domain.md 过期快照~~ — Round 3 完成：快照替换为约定陈述（多上下文示例树保留，属约定说明非磁盘镜像）。
 - ~~C5: writing-skills 消费点~~ — Round 3 完成：§3.5 治理属性信号消费 writing-skills "environment is a source of truth"，规则有了扫描消费方。
 
-## D 组 — 去重 / 矛盾修复（Round 4+ 计划，来源：Round 0 重复审计）
+## D 组 — 去重 / 矛盾修复（Round 4 完成）
 
-- **D1 (P1) 上游 PRD 质量检查 ×6**：唯一权威在 `rules/entry-protocol.md` Step 4；implement/SKILL+REFERENCE、review/SKILL、tdd 已删 → implement 与 review 的复述改为链接。
-- **D2 (P1) 一问一答纪律 ×7**：权威在 anti-patterns #3/#4；grill/REFERENCE、think/REFERENCE、story/REFERENCE 的复述改为引用（SKILL.md 内保留一行契约语句）。
-- **D3 (P1) AGENTS↔RESOLVER 孪生段落**（engineering-principles 摘要段、entry-protocol 目的段、no-auto-chain）：AGENTS.md 保留一行 + 指针。
-- **D4 (P1) grill/think 的 Outcome Contract 顺序违规**：两技能在契约段之前有过程性文字（违反 #30/写作规范结构契约）；把过程语句并入契约节之后。
-- **D5 (P2) RESOLVER Prerequisites Matrix review 行过期**（Required 不含已提交分支场景，与 review/SKILL.md 矛盾）。
-- **D6 (P2) anti-patterns.md 计数错**："twelve uncited rules" 实列 13 个编号 → 改 thirteen。
-- **D7 (P2) CONTEXT.md 内部重复**：Authoritative Source 条目 Tier 1/2 列表在同一条目内出现两次 → 合并为一次 + 指向 RESEARCH-FORMAT.md 为完整契约源。
-- **D8 (P2) story expand→migrate→contract、write pre-flight 三查、improve-architecture SKILL 信号枚举**：SKILL↔REFERENCE 近逐字复述，各自收敛到单源。
-- **D9 (P2) setup-project SKILL:110 技能清单硬编码**：输出模板枚举全部技能名（磁盘事实），改为"按 skills/ 目录现状列举"。
-- **D10 (P3) working-principles 提示词双拷贝**（AGENTS.md ↔ setup-project REFERENCE 模板）：机制性拷贝（模板入库），可选加 check-docs 同步校验。
-- **D11 (P3) 本仓自身 ADR/CONTEXT.md 语言**：language.md 要求中文，现存为英文——翻译或修 C2 声明，二选一（ADR-0006 一并决策）。
+- ~~D1: 上游 PRD 质量检查 ×6~~ — 唯一权威归 entry-protocol Step 4；implement SKILL/REFERENCE、review SKILL 改为指针。
+- ~~D2: 一问一答纪律复述~~ — grill/REFERENCE、think/REFERENCE 的近逐字复述改为引用 + 契约指针；SKILL 内保留一行契约语句（技能接口需要）。
+- ~~D3: AGENTS↔RESOLVER 孪生段落~~ — entry-protocol 目的段与 engineering-principles 摘要段双方收敛为一行 + 指针（完整定义在 rules 文件自身头部）。
+- ~~D4: grill/think 契约前过程性文字~~ — 判断：各技能统一的「标题 → 1-3 行简介 → Outcome Contract」形态属于仓库惯例而非程序性前置（#30 针对的是长过程）；本轮以 D2 的复述修剪解决，不做段落搬移（避免无价值 churn）。
+- ~~D5: RESOLVER review Required 过期~~ — 与 review/SKILL.md 对齐（含已提交分支场景）。
+- ~~D6: anti-patterns 计数错~~ — twelve → thirteen（列表实为 13 项）。
+- ~~D7: CONTEXT.md Authoritative Source 内部重复~~ — Tier 列表合并为一次 + RESEARCH-FORMAT.md 完整契约指针。
+- ~~D8: SKILL↔REFERENCE 近逐字复述~~ — story expand→migrate→contract 与 write pre-flight 收敛到 SKILL 单源；improve-architecture 信号枚举已在 Round 2 重写中消除。
+- ~~D9: setup-project 技能清单硬编码~~ — 输出模板改为「按安装树列举（排除 rules/）」，不再镜像磁盘技能名。
+- **D10 (P3, 待办)** working-principles 提示词双拷贝（AGENTS.md ↔ setup-project 模板）：机制性拷贝属模板设计；可选为 check-docs 加同步校验。低价值，暂缓。
+- **D11 (P3, 待确认)** 本仓历史 ADR/CONTEXT.md 语言为英文，与 language.md 要求不一致：README 声明已修正（Round 3）；翻译历史记录属可选项，待维护者决策。
 
 ## 待确认（Pending Decisions）
 

@@ -78,7 +78,7 @@ For each item, lead with your recommended answer, then ask. A few patterns:
 
 ## Question Pacing
 
-Ask **exactly one question per message, always** — never a batch, never a numbered list of questions, never a pre-computed plan of what to ask (anti-patterns #3 and #4). The interview is a walk over the plan's decision tree:
+One question per message, always — the contract is stated in [SKILL.md](SKILL.md) with its citations (anti-patterns #3, #4). The interview is a walk over the plan's decision tree:
 
 1. **Pick the highest-value unresolved node** and ask it as a single question, with your recommended answer.
 2. **Wait for the answer.** The answer resolves that node and changes the tree: it may open child questions (the answer's consequences), close a branch (settled for good), or contradict the PRD (new unresolved node).

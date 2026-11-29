@@ -228,8 +228,6 @@ graph TD
     M2 --> C
 ```
 
-- **Expand** (1 ticket): add the new column/symbol/form beside the old one, nothing migrates. Suite stays green because both forms exist.
-- **Migrate** (N tickets, each blocked by Expand): move call sites over in batches sized by blast radius — per package or per directory. Each batch lands green because the old form still serves the unmigrated majority.
-- **Contract** (1 ticket, blocked by every Migrate): delete the old form once no caller remains. Suite green proves completeness.
+- The three ticket types, their blocking order, and the suite-green rationale are defined once in [SKILL.md §Vertical Slicing](SKILL.md) — the diagram above fixes the dependency graph.
 
 If even a batch can't stay green alone, keep the sequence but let the batch tickets share an integration branch; green is promised only at the batch boundary.

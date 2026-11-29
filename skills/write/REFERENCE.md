@@ -6,10 +6,8 @@ Detailed pattern catalogs, mode procedures, and reference files loaded by the Wr
 
 ## Pre-flight
 
-The three checks from `SKILL.md` §Pre-flight expand here into the language-routing logic.
+Checks 1 (text present) and 2 (audience locked) are defined once in [SKILL.md §Pre-flight](SKILL.md). This section expands check 3 into the language-routing logic.
 
-1. **Text present?** If the user gave only an instruction with no actual prose to edit, ask for the text in one sentence. Do not proceed.
-2. **Audience locked?** If the intended audience is unclear and cannot be inferred from the text (blog reader vs RFC vs email), ask before editing. Junior engineer and senior architect prose should read completely different.
 3. **Language detected from the text being edited**, not the user's command:
    - Release notes or social post mode: Chinese text → load `references/write-zh-release-notes.md`; English text → load `references/write-en.md` (§Release Notes & Social Posts)
    - Contains Chinese characters + bilingual or translation review → load `references/write-zh-bilingual.md`

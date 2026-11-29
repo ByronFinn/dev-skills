@@ -18,13 +18,7 @@ Apply the [Skill Entry Protocol](../rules/entry-protocol.md) to read config and 
 
 ### Upstream Quality Check
 
-Check the PRD's `## Traceability` section for each of these signals and note them in the output:
-
-| Signal | Meaning | Note |
-|--------|---------|------|
-| `Created by: /story (minimal PRD)` | Requirements may not be decision-complete | Confirm acceptance criteria with user before proceeding |
-| `Open Questions` or `TODO` markers remain | Decisions unresolved | Flag uncertainty in output |
-| `Grilled by` field empty | Plan not validated against domain model | Proceed but note plan is unvalidated |
+Apply the signal table in [Skill Entry Protocol Step 4](../rules/entry-protocol.md) to the PRD's `## Traceability` section — each fired signal becomes a note in the output (minimal PRD → confirm acceptance criteria; unresolved markers → flag uncertainty; ungrilled plan → note it is unvalidated).
 
 ### Filing-Consistency Check
 

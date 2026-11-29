@@ -128,7 +128,7 @@ This skill does not create or modify PRDs, so it does not fill any PRD `## Trace
 setup-project (config layer)
     ↓ docs/agents/*.md are read by the Entry Protocol
     ↓
-think / research / have-a-try / grill / story / implement / review / debug / improve-architecture / write
+think / research / … / write   (every task-skill directory in the installed skills tree; rules/ excluded)
     ↓ each fills its own PRD Traceability fields
 ```
 

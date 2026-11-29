@@ -21,7 +21,7 @@ Sequences the full implementation pipeline for a set of pre-agreed vertical slic
 
 **Step 0 — Quick assessment.** If the work is trivial (single file, one obvious change), recommend implementing it directly and stop — this skill is unnecessary overhead.
 
-**Step 1 — Entry Protocol.** Apply the [Skill Entry Protocol](../rules/entry-protocol.md). Read project config (`docs/agents/`), domain docs (CONTEXT.md, ADRs, research INDEX), and the input work items (PRD or Issues from `/story`). Check upstream quality: if PRD Traceability shows `Created by: /story (minimal PRD)`, note that requirements may not be decision-complete; if `Grilled by` is empty, note the plan is unvalidated.
+**Step 1 — Entry Protocol.** Apply the [Skill Entry Protocol](../rules/entry-protocol.md). Read project config (`docs/agents/`), domain docs (CONTEXT.md, ADRs, research INDEX), and the input work items (PRD or Issues from `/story`). Check upstream quality per [Entry Protocol Step 4](../rules/entry-protocol.md) and note the gaps in the output.
 
 **Step 2 — Work Inventory.** List all items to implement:
 - If Issues from `/story` exist — each issue is a seam

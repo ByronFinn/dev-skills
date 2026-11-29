@@ -83,6 +83,6 @@ The table was renumbered continuously after a 2026-07 merge of overlapping clust
 
 Rules absorbed into a merged cluster (no direct successor): old #6 → #1, old #13 → #10, old #19 and #35 → #17.
 
-2026-07-05: twelve uncited rules (#2, #7, #9, #10, #11, #14, #22, #23, #24, #25, #26, #31, #33) moved to Archive after a full-repo citation sweep; main table now contains only rules with at least one citing consumer. See `docs/audits/2026-07-05-workflow-design-audit.md`.
+2026-07-05: thirteen uncited rules (#2, #7, #9, #10, #11, #14, #22, #23, #24, #25, #26, #31, #33) moved to Archive after a full-repo citation sweep; main table now contains only rules with at least one citing consumer. See `docs/audits/2026-07-05-workflow-design-audit.md`.
 
 2026-09-14: **#25 returned to the main table**, broadened from "Scorecard without contract" to "Judgment without contract" — it now has two citing consumers (`review` Ch3 Engineering Principles, `improve-architecture` §4 Finding Quality Checklist), which is the condition the Archive rule sets for a return. Number unchanged. See `docs/audits/2026-07-03-anti-pattern-citation-audit.md` for the note superseding its archived name.
