@@ -215,6 +215,20 @@ def check_scan_tags() -> None:
     check("every tag is a catalog principle or an explicit exemption", not unknown, ", ".join(unknown))
 
 
+def check_no_readme_trees() -> None:
+    print("READMEs record goals, not disk mirrors: no file-enumeration trees")
+    offenders: list[str] = []
+    for name in ("README.md", "README_ZH.md"):
+        for i, line in enumerate((ROOT / name).read_text(encoding="utf-8").splitlines(), 1):
+            if re.match(r"^\s*[│\s]*[├└]──\s*\S+\.(md|py)\b", line):
+                offenders.append(f"{name}:{i}")
+    check(
+        "no repository trees in the READMEs",
+        not offenders,
+        ", ".join(offenders) + " — the layout lives on disk; AGENTS.md carries the only checker-validated tree",
+    )
+
+
 def check_shipped_links() -> None:
     print("shipped content does not link outside the shipped tree")
     escaping: list[str] = []
@@ -279,6 +293,7 @@ def main() -> int:
         check_single_source,
         check_anti_patterns,
         check_tree,
+        check_no_readme_trees,
         check_scan_tags,
         check_shipped_links,
         check_rules_bundle,

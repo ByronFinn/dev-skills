@@ -21,24 +21,7 @@ Same for `docs/prd/`, `docs/adr/`, and `docs/research/` — create them only whe
 
 ## File structure
 
-Single-context repo (most repos). This repo's actual files as of 2026-07-05:
-
-```
-/
-├── CONTEXT.md
-├── docs/
-│   ├── prd/
-│   │   ├── PRD-0000-multi-agent-skill-refactor.md
-│   │   └── PRD-0001-research-skill.md
-│   ├── adr/
-│   │   ├── 0001-sub-agent-orchestration-pattern.md
-│   │   ├── 0002-two-stage-human-review-gate.md
-│   │   ├── 0003-gate-modes-full-fast-batch.md
-│   │   └── 0004-research-record-immutability.md
-│   ├── audits/                          ← dated audit snapshots (not a skill contract)
-│   └── (no docs/research/ yet — created lazily on first /research run)
-└── skills/
-```
+Single-context repo (most repos) — `CONTEXT.md` at the root, PRDs in `docs/prd/`, ADRs in `docs/adr/`, optional `docs/audits/` and `docs/research/`. All of these are created lazily by their producer skills, so the layout is whatever the disk shows at read time; this file records the convention, not a snapshot of it.
 
 **File naming conventions** (producer skills define these; consumer skills read them):
 

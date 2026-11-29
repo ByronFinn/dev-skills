@@ -7,14 +7,11 @@
 - ~~删除 tdd 技能 + 全调用方迁移（ADR-0005）~~ — Round 1 完成，门禁全绿。
 - ~~B1: 治理教义落为技能（ADR-0006）~~ — Round 2 完成：improve-architecture 重写为治理战役技能（闭环批次 + §3.5 治理属性信号 + Deletion Test + 待确认外溢 + docs/governance 状态文件）；RESOLVER/AGENTS/README 路由同步；触发评测轮 it.53 通过。
 - ~~B2: RESOLVER 架构健康行对齐~~ — Round 2 完成（战役循环语义 + 方案型发现路由说明）。
-
-## C 组 — 文档记目标、不记代码事实（Round 3 计划）
-
-- **C1 (P0) README.md / README_ZH.md 目录树**：两棵全量树是无守卫的镜像且已腐坏（`docs/agents/repo-map.md` 不存在却列出；`docs/prd/<feature>.md` 路径模式错误）。改为指针 + 一行布局约定，删除文件级叶枚举。
-- **C2 (P0) README 失实声明**："all documentation written in Simplified Chinese"（实际 ADR/CONTEXT.md 为英文）；错误引用 anti-pattern #36（应为 #38）；dogfood 段改写或补齐（ADR-0006 决定翻译 vs 改声明）。
-- **C3 (P1) AGENTS.md 仓库树**：文件级叶（write/references 6 文件、setup-project/templates 8 文件等）随磁盘漂移；树退化为「技能目录 + 一行约定」，check-docs.py `check_tree` 相应改为「每个 skills/<dir> 含 SKILL.md」类目标型检查 + 「文档禁止内嵌仓库树」防回归检查。
-- **C4 (P1) `docs/agents/domain.md` 过期快照**："as of 2026-07-05" 磁盘清单 + "no docs/research/ yet" 已失实；改为纯约定（路径布局），快照删除。
-- **C5 (P2) writing-skills.md 已有"环境即事实源"原则**（L49），补一句"文档记录目标与决策，不镜像磁盘事实"，并在治理技能的扫描信号中给它一个消费点。
+- ~~C1: README 双语目录树~~ — Round 3 完成：全量树改为目标级段落；新增 `check_no_readme_trees` 门禁防回归。
+- ~~C2: README 失实声明~~ — Round 3 完成：dogfood 语言声明修正、#36→#38 引用修正、PRD 路径模式修正。
+- ~~C3: AGENTS.md 树压缩~~ — Round 3 完成：退化为目录级（rules/ 保留 checker 强制的文件清单），文件布局交由 File Conventions 表。
+- ~~C4: domain.md 过期快照~~ — Round 3 完成：快照替换为约定陈述（多上下文示例树保留，属约定说明非磁盘镜像）。
+- ~~C5: writing-skills 消费点~~ — Round 3 完成：§3.5 治理属性信号消费 writing-skills "environment is a source of truth"，规则有了扫描消费方。
 
 ## D 组 — 去重 / 矛盾修复（Round 4+ 计划，来源：Round 0 重复审计）
 

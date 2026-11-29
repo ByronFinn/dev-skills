@@ -83,7 +83,7 @@ That's it. Each skill is triggered by a **slash command** and stops when done �
 
 ## 🧰 Skills Overview
 
-> **11 task skills** covering the full engineering lifecycle: planning → research → validation → breakdown → implementation → review → debugging → maintenance → writing.
+> **Task skills** covering the full engineering lifecycle: planning → research → validation → breakdown → implementation → review → debugging → maintenance → writing.
 >
 > They ship with one extra unit: `rules/` — the shared cross-skill bundle (anti-patterns, entry protocol, sub-agent runtime, authoring discipline, engineering principles). It is **not a task skill** and is `disable-model-invocation`; it exists so the installer carries the shared rules along and the skills' cross-references keep resolving after installation.
 
@@ -225,7 +225,7 @@ Research records are **immutable** — once written, a record is frozen and capt
 <details>
 <summary><b>📄 PRD (Product Requirements Document)</b></summary>
 
-**Format**: [`skills/think/PRD-FORMAT.md`](skills/think/PRD-FORMAT.md) · **Location**: `docs/prd/<feature>.md`
+**Format**: [`skills/think/PRD-FORMAT.md`](skills/think/PRD-FORMAT.md) · **Location**: `docs/prd/PRD-NNNN-<title>.md`
 
 The central artifact. Created by `/think` or `/story`, validated by `/grill`, implemented by `/implement`, verified by `/review`. Contains goal, requirements, acceptance criteria, technical approach, and a **Traceability** section tracking every skill that touched it.
 
@@ -310,57 +310,11 @@ The Review skill uses an advanced **sub-agent orchestration pattern**. Each sub-
 
 ## 📁 Project Structure
 
-```
-dev-skills/
-├── AGENTS.md                      # Workspace instructions
-├── README.md                      # ← You are here
-├── README_ZH.md                   # 中文版
-├── CHANGELOG.md                   # Version history
-├── CONTEXT.md                     # Domain model (dogfooding example)
-├── LICENSE                        # MIT
-│
-├── scripts/
-│   ├── check-docs.py              # Documentation integrity checks (links, catalog, anti-pattern invariants)
-│   ├── eval_skills.py             # Skills evaluation harness (static, workflow, trigger-proxy levels)
-│   └── evals/                     # Eval datasets (trigger queries, behavior scenarios)
-│
-├── docs/
-│   ├── prd/                       # PRDs for this project
-│   ├── adr/                       # Architecture Decision Records
-│   ├── audits/                    # Dated audit records (why past judgments were made)
-│   ├── evals/                     # Eval protocols, round logs, iteration results
-│   ├── research/                  # Persisted research records + INDEX
-│   └── agents/                    # Skill configuration
-│       ├── domain.md
-│       ├── issue-tracker.md
-│       ├── triage-labels.md
-│       ├── language.md
-│       └── repo-map.md
-│
-├── skills/                        # ← All skills live here
-│   ├── RESOLVER.md                # Routing table & disambiguation
-│   ├── rules/                     # Shared bundle — carries a SKILL.md so the installer ships it as a unit
-│   │   ├── SKILL.md               # Bundle manifest (user-invoked only; not a task skill)
-│   │   ├── anti-patterns.md       # Cross-skill behavioral constraints
-│   │   ├── entry-protocol.md      # Shared bootstrap sequence
-│   │   ├── sub-agent-runtime.md   # Sub-agent = re-read-from-disk discipline
-│   │   ├── writing-skills.md      # Authoring discipline for skill files
-│   │   └── engineering-principles.md # Single source for SOLID/DRY/KISS/YAGNI/… (link, don't restate)
-│   │
-│   ├── setup-project/             # Initialization skill
-│   │   └── templates/             # docs/agents/ config templates
-│   ├── think/                     # Brainstorming skill
-│   ├── research/                  # Technical investigation skill
-│   ├── have-a-try/                # Prototyping skill
-	│   ├── grill/                     # Plan validation skill
-	│   ├── story/                     # Plan-to-issues skill
-	│   ├── implement/                 # Workflow orchestration skill
-	│   ├── review/                    # Code review skill
-│   ├── debug/                     # Debugging skill
-│   ├── improve-architecture/      # Architecture improvement
-│   └── write/                     # Prose editing skill
-│       └── references/            # Language-specific patterns
-```
+The layout is exactly what the disk shows — this README records goals, not a mirror of it:
+
+- `skills/` — one directory per task skill, plus `rules/`: the shared cross-skill bundle that carries its own `SKILL.md` so the installer ships it as a unit and every `../rules/*` link resolves after installation.
+- `docs/` — `prd/` (PRDs), `adr/` (decision records), `audits/` (dated audit records), `evals/` (eval protocols and iteration results), `research/` (immutable research records + INDEX), `agents/` (skill configuration written by `/setup-project`).
+- `scripts/` — `check-docs.py` (documentation integrity gates), `eval_skills.py` + `evals/` (the evaluation regression gate).
 
 Each skill directory follows a consistent structure:
 
@@ -390,13 +344,13 @@ When adding or modifying skills:
 2. **Keep `SKILL.md` concise**; move deep detail to `REFERENCE.md`
 3. **Update routing** — Update [`skills/RESOLVER.md`](skills/RESOLVER.md) when adding or changing skills
 4. **Respect shared rules** — Run [`anti-patterns.md`](skills/rules/anti-patterns.md) rules against your own output
-5. **Use the Entry Protocol** — Reference [`rules/entry-protocol.md`](skills/rules/entry-protocol.md) instead of duplicating context-read instructions. See [anti-pattern #36](skills/rules/anti-patterns.md#L42)
+5. **Use the Entry Protocol** — Reference [`rules/entry-protocol.md`](skills/rules/entry-protocol.md) instead of duplicating context-read instructions. See [anti-pattern #38](skills/rules/anti-patterns.md) (link, never restate)
 6. **Reference engineering principles** — principle definitions live only in [`rules/engineering-principles.md`](skills/rules/engineering-principles.md); skills link, never restate (anti-pattern #38). Skill-specific operational content (review checklists, scan thresholds, refactor steps) stays in the skill
 7. **Run the documentation checks** — `python3 scripts/check-docs.py` verifies link resolution, the principle catalog's structure and ownership coverage, and the anti-pattern citation/archive invariants
 8. **Run the skills evaluation** — `python3 scripts/eval_skills.py --level all --iteration N` is the regression gate (static compliance + workflow coherence + trigger proxy); see [`docs/evals/skills-eval.md`](docs/evals/skills-eval.md) for the full GEPA-style framework, datasets, and checkpoint protocols
 9. **Update CHANGELOG** — Log your changes in [`CHANGELOG.md`](CHANGELOG.md)
 
-This project **dogfoods** its own skills — all documentation (PRDs, ADRs, CONTEXT.md) is written in Simplified Chinese per the project's [language configuration](docs/agents/language.md).
+This project **dogfoods** its own skills. The [language configuration](docs/agents/language.md) sets Simplified Chinese for human-facing docs; new records (ADR-0005 onward) follow it, while the historical ADRs and `CONTEXT.md` predate the configuration and remain in English.
 
 ---
 

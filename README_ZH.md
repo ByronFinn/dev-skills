@@ -73,7 +73,7 @@ npx skills@latest add ByronFinn/dev-skills
 
 ## 🧰 技能总览
 
-> **11 项任务技能**覆盖完整的工程生命周期：规划 → 调研 → 验证 → 分解 → 实现 → 评审 → 调试 → 维护 → 写作。
+> **任务技能**覆盖完整的工程生命周期：规划 → 调研 → 验证 → 分解 → 实现 → 评审 → 调试 → 维护 → 写作。
 >
 > 它们会附带一个额外单元：`rules/`——跨技能共享规则包（反模式、入口协议、子代理运行时语义、编写规范、工程原则）。它**不是任务技能**，且为 `disable-model-invocation`；存在的目的是让安装器把共享规则一并带上，使各技能的交叉引用在安装后仍可解析。
 
@@ -218,7 +218,7 @@ Review 技能使用**子代理模式**——每个子代理在行动前独立从
 <details>
 <summary><b>📄 PRD（产品需求文档）</b></summary>
 
-**格式**：[`skills/think/PRD-FORMAT.md`](skills/think/PRD-FORMAT.md) · **位置**：`docs/prd/<feature>.md`
+**格式**：[`skills/think/PRD-FORMAT.md`](skills/think/PRD-FORMAT.md) · **位置**：`docs/prd/PRD-NNNN-<title>.md`
 
 核心产物。由 `/think` 或 `/story` 创建，`/grill` 验证，`/implement` 实现，`/review` 验证。包含目标、需求、验收标准、技术方案，以及追踪每个接触过它的技能的**追踪**部分。
 
@@ -301,57 +301,11 @@ Review 技能使用高级的**子代理编排模式**。每个子代理是独立
 
 ## 📁 项目结构
 
-```
-dev-skills/
-├── AGENTS.md                      # 工作空间指令
-├── README.md                      # 英文版
-├── README_ZH.md                   # ← 你在此处
-├── CHANGELOG.md                   # 版本历史
-├── CONTEXT.md                     # 领域模型（自举示例）
-├── LICENSE                        # MIT
-│
-├── scripts/
-│   ├── check-docs.py              # 文档完整性检查（链接、catalog、反模式不变量）
-│   ├── eval_skills.py             # 技能评测装置（静态合规、工作流一致性、触发代理三级）
-│   └── evals/                     # 评测数据集（触发查询集、行为模拟场景）
-│
-├── docs/
-│   ├── prd/                       # 本项目的 PRD
-│   ├── adr/                       # 架构决策记录
-│   ├── audits/                    # 带日期的审计记录（过去判断及其理由）
-│   ├── evals/                     # 评测协议、轮次记录、迭代结果
-│   ├── research/                  # 沉淀的研究记录 + INDEX
-│   └── agents/                    # 技能配置
-│       ├── domain.md              # 领域文档路径
-│       ├── issue-tracker.md       # 议题追踪器配置
-│       ├── triage-labels.md       # 分诊标签词汇表
-│       ├── language.md            # 文档语言配置
-│       └── repo-map.md            # 多仓库结构
-│
-├── skills/                        # ← 全部技能在此
-│   ├── RESOLVER.md                # 路由表与消歧
-│   ├── rules/                     # 共享规则包——带 SKILL.md，安装器才会把它作为一个单元一起安装
-│   │   ├── SKILL.md               # 包清单（仅显式调用，非任务技能）
-│   │   ├── anti-patterns.md       # 跨技能行为约束
-│   │   ├── entry-protocol.md      # 共享启动序列
-│   │   ├── sub-agent-runtime.md   # 子代理 = 从磁盘重读的纪律，而非调度器
-│   │   ├── writing-skills.md      # 技能文件编写规范
-│   │   └── engineering-principles.md # 工程原则唯一定义源（SOLID/DRY/KISS/YAGNI 等，只链接不复述）
-│   │
-│   ├── setup-project/             # 初始化技能
-│   │   └── templates/             # docs/agents/ 配置模板
-│   ├── think/                     # 构思技能
-│   ├── research/                  # 技术调研技能
-│   ├── have-a-try/                # 原型验证技能
-	│   ├── grill/                     # 方案挑战技能
-	│   ├── story/                     # 任务拆分技能
-	│   ├── implement/                 # 工作流编排技能
-	│   ├── review/                    # 代码评审技能
-│   ├── debug/                     # 调试技能
-│   ├── improve-architecture/      # 架构改进技能
-│   └── write/                     # 写作润色技能
-│       └── references/            # 语言特定模式
-```
+目录布局以磁盘为准——本 README 记录目标，不镜像磁盘：
+
+- `skills/` —— 每个任务技能一个目录，外加 `rules/`：跨技能共享规则包，自带 `SKILL.md` 使安装器将其作为一个单元安装，保证安装后所有 `../rules/*` 链接可解析。
+- `docs/` —— `prd/`（PRD）、`adr/`（决策记录）、`audits/`（带日期的审计记录）、`evals/`（评测协议与迭代结果）、`research/`（不可变研究记录 + INDEX）、`agents/`（由 `/setup-project` 写入的技能配置）。
+- `scripts/` —— `check-docs.py`（文档完整性门禁）、`eval_skills.py` + `evals/`（评测回归门）。
 
 每个技能目录遵循一致的结构：
 
@@ -381,13 +335,13 @@ dev-skills/
 2. **保持 `SKILL.md` 简洁**；深度细节移至 `REFERENCE.md`
 3. **更新路由**——添加或修改技能时更新 [`skills/RESOLVER.md`](skills/RESOLVER.md)
 4. **遵守共享规则**——用 [`anti-patterns.md`](skills/rules/anti-patterns.md) 的规则检视自己的输出
-5. **使用入口协议**——引用 [`rules/entry-protocol.md`](skills/rules/entry-protocol.md) 而非重复上下文读取指令。参见 [anti-pattern #36](skills/rules/anti-patterns.md#L42)
+5. **使用入口协议**——引用 [`rules/entry-protocol.md`](skills/rules/entry-protocol.md) 而非重复上下文读取指令。参见 [anti-pattern #38](skills/rules/anti-patterns.md)（只链接不复述）
 6. **引用工程原则**——原则定义只存在于 [`rules/engineering-principles.md`](skills/rules/engineering-principles.md)，技能只链接不复述（anti-pattern #38）；各技能的检查清单、扫描阈值、重构步骤等操作性内容仍留在技能内
 7. **运行文档检查**——`python3 scripts/check-docs.py` 校验链接可解析、原则目录的结构与所有权覆盖、反模式的引用/归档不变量
 8. **运行技能评测**——`python3 scripts/eval_skills.py --level all --iteration N` 是回归门（静态合规 + 工作流一致性 + 触发代理）；完整 GEPA 式框架、数据集与检查点协议见 [`docs/evals/skills-eval.md`](docs/evals/skills-eval.md)
 9. **更新 CHANGELOG**——在 [`CHANGELOG.md`](CHANGELOG.md) 中记录变更
 
-本项目**自举使用**自身技能——所有文档（PRD、ADR、CONTEXT.md）按照项目[语言配置](docs/agents/language.md)使用简体中文书写。
+本项目**自举使用**自身技能。[语言配置](docs/agents/language.md)规定面向人类读者的文档使用简体中文；新记录（ADR-0005 起）遵循该配置，历史 ADR 与 `CONTEXT.md` 早于配置存在，暂保留英文。
 
 ---
 

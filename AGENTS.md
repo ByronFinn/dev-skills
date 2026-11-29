@@ -13,62 +13,28 @@ npx skills@latest add ByronFinn/dev-skills
 
 ```
 skills/
-├── RESOLVER.md                  # Skill routing table and disambiguation rules
+├── RESOLVER.md                  # Skill routing table and disambiguation rules (human-readable index; runtime routing = each skill's description)
 ├── rules/                       # Shared cross-skill bundle — ships as a unit because it carries a SKILL.md
 │   ├── SKILL.md                 # Bundle manifest (user-invoked only; not a task skill) — indexes every file below
-│   ├── anti-patterns.md         # cross-skill behavioral constraints (always apply; see file for current count)
+│   ├── anti-patterns.md         # cross-skill behavioral constraints (always apply)
 │   ├── entry-protocol.md        # Shared skill bootstrap sequence (all skills reference)
 │   ├── sub-agent-runtime.md     # Sub-agent = re-read-from-disk discipline, not a scheduler (review reference)
 │   ├── writing-skills.md        # Authoring discipline for SKILL.md/description/REFERENCE (apply when changing skills)
 │   └── engineering-principles.md # Single source for SOLID/DRY/KISS/YAGNI/LoD/… (consuming skills link, never restate)
-├── setup-project/               # Project initialization skill → AGENTS.md + docs/agents/
-│   ├── SKILL.md
-│   ├── REFERENCE.md
-│   └── templates/               # Seed templates — engineering-principles → AGENTS.md/CLAUDE.md section; domain, issue-tracker, triage-labels, language, repo-map → docs/agents/
-├── think/                       # Brainstorming skill → PRD
-│   ├── SKILL.md
-│   ├── REFERENCE.md
-│   └── PRD-FORMAT.md
-├── have-a-try/                  # Settle a divergence with a minimal demo (LOGIC probe / UI variants / BENCH / SPIKE / custom) — selects or eliminates
-│   ├── SKILL.md
-│   └── REFERENCE.md
-├── research/                    # Technical investigation skill → immutable, versioned research records + INDEX
-│   ├── SKILL.md
-│   ├── REFERENCE.md
-│   ├── RESEARCH-FORMAT.md
-│   └── INDEX-FORMAT.md
-├── grill/                       # Plan validation skill → domain knowledge
-│   ├── SKILL.md
-│   ├── REFERENCE.md
-│   ├── CONTEXT-FORMAT.md
-│   └── ADR-FORMAT.md
-├── story/                       # Plan-to-issues skill → vertical slices (accepts PRD or direct description)
-│   ├── SKILL.md
-│   ├── REFERENCE.md
-│   └── STORY-FORMAT.md
-├── implement/                   # Workflow orchestration skill → code + commits (test-first per seam, dispatches /review)
-│   ├── SKILL.md
-│   └── REFERENCE.md
-├── review/                    # Parallel three-perspective review (Test ∥ Code ∥ Impact)
-│   ├── SKILL.md               # Orchestrator entry point
-│   └── REFERENCE.md           # Sub-agent instruction chapters
-├── debug/                       # Root cause analysis and fix skill
-│   ├── SKILL.md
-│   └── REFERENCE.md
-├── improve-architecture/        # Architecture governance campaign skill (entropy scan → closed-loop batches → enforcement)
-│   ├── SKILL.md
-│   └── REFERENCE.md
-└── write/                       # Prose editing skill (rewrite, de-AI, review, release notes)
-    ├── SKILL.md
-    ├── REFERENCE.md
-    └── references/              # Language-specific pattern catalogs (loaded on demand)
-        ├── write-en.md
-        ├── write-zh.md
-        ├── write-zh-prose.md
-        ├── write-zh-bilingual.md
-        ├── write-zh-release-notes.md
-        └── write-product-localization.md
+├── setup-project/               # Project initialization → AGENTS.md + docs/agents/ (templates/ seed the config files)
+├── think/                       # Brainstorming → PRD (+ PRD-FORMAT.md)
+├── have-a-try/                  # Settle a divergence with a minimal demo (LOGIC / UI / BENCH / SPIKE / custom) — selects or eliminates
+├── research/                    # Technical investigation → immutable, versioned records + INDEX (+ RESEARCH/INDEX-FORMAT.md)
+├── grill/                       # Plan validation → CONTEXT.md + ADRs (+ CONTEXT/ADR-FORMAT.md)
+├── story/                       # Plan-to-issues → vertical slices (+ STORY-FORMAT.md; accepts PRD or direct description)
+├── implement/                   # Workflow orchestration → code + commits (test-first per seam, dispatches /review)
+├── review/                      # Parallel three-perspective review — sub-agent orchestrator; REFERENCE carries per-sub-agent chapters
+├── debug/                       # Root cause analysis and fix
+├── improve-architecture/        # Architecture governance campaign (entropy scan → closed-loop batches → enforcement)
+└── write/                       # Prose editing (rewrite, de-AI, review, release notes; references/ = per-language pattern catalogs, loaded on demand)
 ```
+
+Per-skill file layout (`SKILL.md` → `REFERENCE.md` → `*-FORMAT.md` / `references/`) is fixed by the File Conventions table below. The disk is the source of truth for what exists — this tree records each unit's goal, and `check-docs.py` keeps the directory and rules-file entries in sync with it.
 
 ## File Conventions
 
