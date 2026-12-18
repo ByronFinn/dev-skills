@@ -20,6 +20,7 @@ Priority when multiple skills could match:
 | User provides / asks about | Skill | Why |
 |---|---|---|
 | New project, configure skills, issue tracker setup, initialize workflow | `setup-project` | Scaffold `docs/agents/` configuration and AGENTS.md before skills can run. |
+| “Restate my goal in your own words”, “What problem am I trying to solve?” | `align` | Reflect the user's goal and problem back to them in chat. |
 | Rough idea, unclear requirements, feasibility, design approach, “how should we build this?” | `think` | Convert ambiguity into a decision-complete PRD. |
 | Technical investigation needing durable capture — “what’s the best practice for X in version Y”, stack/version-specific research, authoritative-source lookup to reuse later | `research` | Persist an immutable, versioned research record into `docs/research/` + INDEX, so the next task queries INDEX instead of re-searching. |
 | A divergence to settle by running code — conflicting options or a contested claim; “which is faster”, “which option survives concern C” (→ BENCH/SPIKE) | `have-a-try` | Minimal comparative demo: shared-harness measurement or concern×option matrix — selects or eliminates. |
@@ -41,6 +42,7 @@ Phase view of the same routing. Trigger words live in each skill's `description`
 | Phase | Skills (typical order) |
 |---|---|
 | Project setup (first time) | `setup-project` |
+| Check understanding (any phase) | `align` |
 | New feature (pre-build) | `think` → `research` / `have-a-try` (evidence gathering) → `grill` |
 | Build | `implement` · `story` output feeds it |
 | Completion (post-build) | `review` |
@@ -109,6 +111,11 @@ Under a campaign directive, `/improve-architecture` runs its own closed-loop bat
 
 ## Disambiguation
 
+**“对齐需求 / check understanding” (`align` vs `think` vs `write`):**
+- Restate what the user wants and why → `/align`.
+- Explore open requirements and decide what to build → `/think`.
+- Rewrite the wording of a requirements document → `/write`.
+
 **"实现 / implement" conflict (`implement` vs `story`):**
 - User has multiple issues/seams from `/story`, wants end-to-end execution (typecheck, test, commit, review) → `/implement`.
 - User has one well-defined criterion and wants it implemented now → `/implement` (its per-seam loop covers implementation, tests, and commit).
@@ -165,6 +172,7 @@ Format files and update targets per skill. (Role and routing: see "Route by Work
 |-------|-------------|---------|
 | `rules` **(bundle, not routable)** | — | Carries `anti-patterns.md`, `entry-protocol.md`, `sub-agent-runtime.md`, `writing-skills.md`, `engineering-principles.md` into installed copies. `disable-model-invocation` — never route task work here; the other skills link into it (`../rules/<file>.md`) |
 | `setup-project` | — | `docs/agents/*.md` + AGENTS.md/CLAUDE.md sections (`## Agent skills`, `## Engineering principles`) |
+| `align` | — | Chat reply only |
 | `think` | PRD-FORMAT.md | PRD + parent issue (required, Step 10) |
 | `research` | RESEARCH-FORMAT.md<br>INDEX-FORMAT.md | `docs/research/<stack>-<topic>-<major>.md` + INDEX.md row (lazy-created) |
 | `have-a-try` | — | Verdict (selected or eliminated) + evidence (PRD `Prototyped by` / ADR / commit / NOTES.md; concern×option matrix for SPIKE, numbers + environment for BENCH); demo deleted, core absorbed, or archived to throwaway branch |
@@ -176,7 +184,7 @@ Format files and update targets per skill. (Role and routing: see "Route by Work
 | `improve-architecture` | — | Architecture report (scan-only) or converged architecture via campaign batches + `docs/governance/` records + commits; PRD `Arch reviewed by` field (when findings link to a PRD) |
 | `write` | — | Edited prose only (no change list) |
 
-> **Format Files column**: "—" means the skill's output format is embedded in REFERENCE.md rather than in a separate *-FORMAT.md file. Skills with named format files (PRD-FORMAT.md, STORY-FORMAT.md, etc.) use them as bilingual templates shared with the user.
+> **Format Files column**: "—" means the skill has no separate *-FORMAT.md file. Skills with named format files (PRD-FORMAT.md, STORY-FORMAT.md, etc.) use them as bilingual templates shared with the user.
 
 ## Prerequisites Matrix
 
@@ -185,6 +193,7 @@ Each skill may depend on files or configuration produced by earlier skills. Miss
 | Skill | Config (always read first) | Required | Optional (enhances output if present) | Format Contract | Auto-created by |
 |-------|---------------------------|----------|---------------------------------------|----------------|-----------------|
 | `setup-project` | — | Git repo | — | — | — (this is the foundation) |
+| `align` | `domain.md` | A request in the conversation | Relevant context supplied by the user | — | — |
 | `think` | `domain.md` | — | `CONTEXT.md`, `docs/adr/`, existing PRDs, `docs/research/INDEX.md` | PRD-FORMAT.md | Creates PRD if user opts in |
 | `research` | `domain.md` | A concrete stack×topic×major question | `CONTEXT.md`, `docs/adr/`, `docs/research/INDEX.md` (for dedup) | RESEARCH-FORMAT.md, INDEX-FORMAT.md | Creates `docs/research/` + INDEX lazily on first record |
 | `have-a-try` | `domain.md` | A divergence — conflicting options or a contested claim, settleable by running code | `CONTEXT.md`, `docs/adr/`, PRD | — | — |
