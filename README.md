@@ -90,6 +90,7 @@ That's it. Each skill is triggered by a **slash command** and stops when done �
 | Skill | Command | Input → Output | Description |
 |---|---|---|---|
 | **setup-project** | `/setup-project` | Repo state → `docs/agents/` config | One-time scaffold: issue tracker, triage labels, domain doc layout, repo map. Re-run when project structure changes. |
+| **align** | `/align` | Request → goal and problem | Restate your goal and the problem you're trying to solve so you can check the agent's understanding. |
 | **think** | `/think` | Rough idea → PRD (`docs/prd/`) | Brainstorm → converge to a decision-complete plan. One question at a time with a recommended answer. |
 | **research** | `/research` | Stack×topic question → Immutable record + INDEX | Investigate against authoritative sources (official docs, source, spec). Persist as a versioned, immutable record re-usable across sessions. |
 | **have-a-try** | `/have-a-try` | Design question → Answer (prototype → delete) | Build a throwaway prototype to answer one design question — logic probe, UI variants, benchmark, or concern-checking spike. Delete when done. |
@@ -126,6 +127,12 @@ Skills compose into standard engineering workflows. Each skill **stops** after i
 | **Bug fix** | `/debug` → `/review` (optional) | Error, crash, regression — find root cause first |
 | **Technical investigation** | `/research` → `/think` (consumes INDEX) | Persist best-practice knowledge for reuse |
 | **Architecture governance** | `/improve-architecture` (campaign loop) | Periodic design-debt scan or entropy-reduction campaign; plan-shaped findings route to `/grill` → `/story` → `/implement` |
+
+### When to use `/align`
+
+- **Before the agent starts work**, ask it to restate your goal and the problem in its own words so you can catch misunderstandings early.
+- **After discussing a change in requirements**, check that the agent understands the updated goal and scope, especially anything you dropped.
+- **When the discussion gets bogged down in implementation details**, revisit the original problem to see if the conversation has drifted.
 
 ### Pipeline Diagram
 
@@ -169,6 +176,7 @@ Route by your **work object** — what you have determines which skill to use:
 | You have / want to do | Use |
 |---|---|
 | 🆕 New project, need configuration | `/setup-project` |
+| 💬 In your own words, what am I trying to achieve and what problem am I solving? | `/align` |
 | 💡 Rough idea, unclear requirements | `/think` |
 | 🔬 Stack/version investigation to capture durably | `/research` |
 | 🧪 Design doubt to resolve by running code | `/have-a-try` |

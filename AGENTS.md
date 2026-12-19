@@ -22,6 +22,7 @@ skills/
 │   ├── writing-skills.md        # Authoring discipline for SKILL.md/description/REFERENCE (apply when changing skills)
 │   └── engineering-principles.md # Single source for SOLID/DRY/KISS/YAGNI/LoD/… (consuming skills link, never restate)
 ├── setup-project/               # Project initialization → AGENTS.md + docs/agents/ (templates/ seed the config files)
+├── align/                       # Restate the user's goal and problem in chat
 ├── think/                       # Brainstorming → PRD (+ PRD-FORMAT.md)
 ├── have-a-try/                  # Settle a divergence with a minimal demo (LOGIC / UI / BENCH / SPIKE / custom) — selects or eliminates
 ├── research/                    # Technical investigation → immutable, versioned records + INDEX (+ RESEARCH/INDEX-FORMAT.md)

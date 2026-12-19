@@ -1,6 +1,6 @@
 # Trigger Eval: description routing probes
 
-Probe protocol for testing whether each skill's `description` routes real user phrasings correctly. Method from [agentskills.io: optimizing descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) — should-trigger and near-miss queries. This file is the **protocol + round log**; the query set itself now lives as data in [`scripts/evals/trigger-queries.json`](../../scripts/evals/trigger-queries.json) (20 queries, **60/40 train/holdout** split) and is driven by the harness in [`scripts/eval_skills.py`](../../scripts/eval_skills.py) (Level T-Proxy, deterministic, every iteration) and the Level T-Live protocol in [`skills-eval.md`](skills-eval.md) (fresh sub-agent per query, checkpoints).
+Probe protocol for testing whether each skill's `description` routes real user phrasings correctly. Method from [agentskills.io: optimizing descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) — should-trigger and near-miss queries. This file is the **protocol + round log**; the query set itself now lives as data in [`scripts/evals/trigger-queries.json`](../../scripts/evals/trigger-queries.json) (**60/40 train/holdout** split) and is driven by the harness in [`scripts/eval_skills.py`](../../scripts/eval_skills.py) (Level T-Proxy, deterministic, every iteration) and the Level T-Live protocol in [`skills-eval.md`](skills-eval.md) (fresh sub-agent per query, checkpoints).
 
 ## How to run a round
 
@@ -23,6 +23,10 @@ Two boundary mis-routes, both fixed by description micro-edits the same day: N3 
 ### 2026-09-14 (20 queries, 12 train / 8 holdout) — 20/20 clean
 
 Train 12/12, holdout 8/8 (`checkpoint-1.json`). Routing layer unchanged in substance since the 2026-08-22 fixes; four descriptions gained intent-first phrasing ("Use when/for…") during the same campaign without disturbing routing. The `rules` bundle remains `disable-model-invocation` — never model-loaded, competes for no route.
+
+### 2026-12-18 (40 queries, 24 train / 16 holdout) — 40/40 clean
+
+Added 10 requests to restate requirements and 10 near misses for `align`. [T-Live](results/trigger-059.json) scored 24/24 on train and 16/16 on holdout. The lexical [T-Proxy](results/iteration-059.json) scored 12/24 and 9/16, respectively.
 
 ### Query set history
 

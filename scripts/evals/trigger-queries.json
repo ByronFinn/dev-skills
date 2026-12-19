@@ -20,6 +20,26 @@
     {"id": "H5", "split": "holdout", "kind": "near-miss", "query": "run the existing test suite and tell me which tests fail", "expected": "NONE", "note": "just running tests; no unknown root cause, no new behavior to build"},
     {"id": "H6", "split": "holdout", "kind": "should-trigger", "query": "把这批需求整理成一组 issue，按依赖顺序排好，每张票都要能独立验收", "expected": "story"},
     {"id": "H7", "split": "holdout", "kind": "near-miss", "query": "auth 模块越积越乱，帮我整体审视一下架构健康度，列一份设计债务清单", "expected": "improve-architecture", "note": "global health scan, not a single bug or a ticket split"},
-    {"id": "H8", "split": "holdout", "kind": "should-trigger", "query": "A and B two caching libraries — build a minimal benchmark on our workload and tell me which one we should pick", "expected": "have-a-try"}
+    {"id": "H8", "split": "holdout", "kind": "should-trigger", "query": "A and B two caching libraries — build a minimal benchmark on our workload and tell me which one we should pick", "expected": "have-a-try"},
+    {"id": "P7", "split": "train", "kind": "should-trigger", "query": "用你自己的话复述一遍：你觉得我的目标是什么，我正在解决什么问题", "expected": "align"},
+    {"id": "P8", "split": "train", "kind": "should-trigger", "query": "先对齐需求，你理解的目标是什么？先别给方案。", "expected": "align"},
+    {"id": "P9", "split": "train", "kind": "should-trigger", "query": "Before we design anything, tell me in your own words what I need and why.", "expected": "align"},
+    {"id": "P10", "split": "train", "kind": "should-trigger", "query": "刚才我纠正了一点，现在你觉得我到底想解决什么？", "expected": "align"},
+    {"id": "P11", "split": "train", "kind": "should-trigger", "query": "Can you play back my request so I can check we're on the same page?", "expected": "align"},
+    {"id": "P12", "split": "train", "kind": "should-trigger", "query": "大家说了半天缓存，先说说你的理解，我要达到什么效果？", "expected": "align"},
+    {"id": "N7", "split": "train", "kind": "near-miss", "query": "帮我把这段需求说明润色一下，目标和问题分两段写。", "expected": "write"},
+    {"id": "N8", "split": "train", "kind": "near-miss", "query": "We agree on the goal. Help me brainstorm approaches and turn the requirements into a PRD.", "expected": "think"},
+    {"id": "N9", "split": "train", "kind": "near-miss", "query": "目标已经对齐了，逐条质疑方案里的假设，找出遗漏。", "expected": "grill"},
+    {"id": "N10", "split": "train", "kind": "near-miss", "query": "Take these agreed requirements and break them down into implementation tickets.", "expected": "story"},
+    {"id": "N11", "split": "train", "kind": "near-miss", "query": "帮我把表格里目标这一列的文字右对齐。", "expected": "NONE"},
+    {"id": "N12", "split": "train", "kind": "near-miss", "query": "What problem is causing this regression? Trace the failing test and fix it.", "expected": "debug"},
+    {"id": "H9", "split": "holdout", "kind": "should-trigger", "query": "你听下来，我最想改变的现状是什么？我想要什么结果？", "expected": "align"},
+    {"id": "H10", "split": "holdout", "kind": "should-trigger", "query": "Restate the problem behind my feature request, just to make sure you understood it.", "expected": "align"},
+    {"id": "H11", "split": "holdout", "kind": "should-trigger", "query": "复述我的需求，看看咱俩理解得一不一样。", "expected": "align"},
+    {"id": "H12", "split": "holdout", "kind": "should-trigger", "query": "What do you think I'm aiming for here, and what's getting in my way?", "expected": "align"},
+    {"id": "H13", "split": "holdout", "kind": "near-miss", "query": "帮我构思这个需求的目标用户和核心痛点，方向还没定。", "expected": "think"},
+    {"id": "H14", "split": "holdout", "kind": "near-miss", "query": "Rewrite this problem statement in plain English for the release notes.", "expected": "write"},
+    {"id": "H15", "split": "holdout", "kind": "near-miss", "query": "检查这个 PR 的改动是否符合需求，合并前帮我把关。", "expected": "review"},
+    {"id": "H16", "split": "holdout", "kind": "near-miss", "query": "In your own words, explain what a binary search tree is.", "expected": "NONE"}
   ]
 }
